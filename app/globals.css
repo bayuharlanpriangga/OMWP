@@ -1,6 +1,21 @@
 @import "tailwindcss";
 
 :root {
+  --font-brutal: 'Bricolage Grotesque';
+  --font-astro-display: 'Chakra Petch';
+  --font-ghost-display: 'Cinzel';
+  --font-halloween-display: 'Creepster';
+  --font-aquarium-display: 'Fredoka';
+  --font-orias-sans: 'IBM Plex Sans';
+  --font-hacker: 'JetBrains Mono';
+  --font-orias-serif: 'Lora';
+  --font-cyber-display: 'Orbitron';
+  --font-joker-display: 'Playfair Display';
+  --font-cyber-body: 'Rajdhani';
+  --font-jakarta: 'Plus Jakarta Sans';
+  --font-pixel: 'Silkscreen';
+  --font-serif: 'Source Serif 4';
+  --font-mono: 'Space Mono';
   --bg: #fff4d6;
   --fg: #111111;
   --card: #ffffff;

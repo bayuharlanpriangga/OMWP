@@ -1,128 +1,8 @@
 import type { Metadata } from 'next';
-import {
-  Bricolage_Grotesque,
-  Chakra_Petch,
-  Cinzel,
-  Creepster,
-  Fredoka,
-  IBM_Plex_Sans,
-  JetBrains_Mono,
-  Lora,
-  Orbitron,
-  Playfair_Display,
-  Plus_Jakarta_Sans,
-  Rajdhani,
-  Silkscreen,
-  Source_Serif_4,
-  Space_Mono,
-} from 'next/font/google';
 import './globals.css';
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-brutal',
-  display: 'swap',
-});
-
-const chakraPetch = Chakra_Petch({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-astro-display',
-  display: 'swap',
-});
-
-const cinzel = Cinzel({
-  subsets: ['latin'],
-  weight: ['600', '700'],
-  variable: '--font-ghost-display',
-  display: 'swap',
-});
-
-const creepster = Creepster({
-  subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-halloween-display',
-  display: 'swap',
-});
-
-const fredoka = Fredoka({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-aquarium-display',
-  display: 'swap',
-});
-
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-orias-sans',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-hacker',
-  display: 'swap',
-});
-
-const lora = Lora({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-orias-serif',
-  display: 'swap',
-});
-
-const orbitron = Orbitron({
-  subsets: ['latin'],
-  weight: ['600', '700'],
-  variable: '--font-cyber-display',
-  display: 'swap',
-});
-
-const playfairDisplay = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  style: ['normal', 'italic'],
-  variable: '--font-joker-display',
-  display: 'swap',
-});
-
-const rajdhani = Rajdhani({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-cyber-body',
-  display: 'swap',
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-jakarta',
-  display: 'swap',
-});
-
-const silkscreen = Silkscreen({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-pixel',
-  display: 'swap',
-});
-
-const sourceSerif = Source_Serif_4({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-serif',
-  display: 'swap',
-});
-
-const spaceMono = Space_Mono({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-mono',
-  display: 'swap',
-});
+const GOOGLE_FONTS_HREF =
+  'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&family=Chakra+Petch:wght@500;600;700&family=Cinzel:wght@600;700&family=Creepster&family=Fredoka:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Lora:wght@500;600;700&family=Orbitron:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&family=Silkscreen:wght@400;700&family=Source+Serif+4:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap';
 
 export const metadata: Metadata = {
   title: 'Presentasi Interaktif',
@@ -144,12 +24,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="id"
-      data-theme="default"
-      className={`${bricolage.variable} ${chakraPetch.variable} ${cinzel.variable} ${creepster.variable} ${fredoka.variable} ${ibmPlexSans.variable} ${jetbrainsMono.variable} ${lora.variable} ${orbitron.variable} ${playfairDisplay.variable} ${rajdhani.variable} ${silkscreen.variable} ${jakarta.variable} ${sourceSerif.variable} ${spaceMono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="id" data-theme="default" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="stylesheet" href={GOOGLE_FONTS_HREF} />
+      </head>
       <body suppressHydrationWarning>{children}</body>
     </html>
   );
