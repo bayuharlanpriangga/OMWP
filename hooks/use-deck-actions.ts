@@ -9,15 +9,15 @@ import {
   getSlideTitle,
   uid,
   updateBlockInSlide,
-} from '@/lib/page/page-presentation';
-import { duplicateSlide } from '@/lib/page/page-edit/page-edit-duplicate';
-import { buildStandaloneHtml, slugifyTitle } from '@/lib/export/export-html';
-import { buildDeckJsonExport } from '@/lib/export/export-json';
-import { importDeckFromHtml } from '@/lib/import/import-types/import-types-html';
-import { importDeckFromJson } from '@/lib/import/import-types/import-types-json';
-import { orderByokKeysForRequest, type ByokKeyEntry } from '@/lib/ai/ai-providers';
+} from '@/lib/page/presentation';
+import { duplicateSlide } from '@/lib/page/edit/duplicate';
+import { buildStandaloneHtml, slugifyTitle } from '@/lib/export/html';
+import { buildDeckJsonExport } from '@/lib/export/json';
+import { importDeckFromHtml } from '@/lib/import/types/html';
+import { importDeckFromJson } from '@/lib/import/types/json';
+import { orderByokKeysForRequest, type ByokKeyEntry } from '@/lib/ai/providers';
 import type { Block, Deck, PresenterPrefs, Slide } from '@/lib/deck-types';
-import type { SystemsConfirmDialogState } from '@/components/Systems/SystemsConfirmDialog';
+import type { SystemsConfirmDialogState } from '@/components/Systems/ConfirmDialog';
 import { triggerFileDownload } from './use-deck-storage';
 
 export function useDeckActions({

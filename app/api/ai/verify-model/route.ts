@@ -4,7 +4,7 @@ import {
   verifyProviderModelAvailability,
   type AiProviderId,
   type ProviderModelCheckResult,
-} from '@/lib/ai/ai-providers';
+} from '@/lib/ai/providers';
 
 export async function POST(req: NextRequest) {
   let provider: AiProviderId | '' = '';

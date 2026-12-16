@@ -6,9 +6,9 @@ import {
   findBlockInSlide,
   moveBlockInParent,
   updateBlockInSlide,
-} from '@/lib/page/page-presentation';
+} from '@/lib/page/presentation';
 import type { Slide, TextAlign, TextSize, WorkspaceMode } from '@/lib/deck-types';
-import type { PageLayoutEditorHandle } from '@/components/Page/PageLayout/PageLayout';
+import type { PageLayoutEditorHandle } from '@/components/Page/Layout/Layout';
 
 export function useLayoutInspector({
   mode,
@@ -64,10 +64,17 @@ export function useLayoutInspector({
       const b = selectedInfo.block;
       const nextW = clamp(b.w + delta, 1, 12);
       updateCurrentSlide((s) =>
-        updateBlockInSlide(s, b.id, (prev) => ({
-          ...prev,
-          w: clamp(prev.w + delta, 1, 12),
-        }))
+        updateBlockInSlide(s, b.id, (prev) => {
+          const w = clamp(prev.w + delta, 1, 12);
+          const maxPct = 100 - (w / 12) * 100;
+          return {
+            ...prev,
+            w,
+            ...(prev.x != null
+              ? { x: Number(clamp(prev.x, 0, maxPct).toFixed(2)) }
+              : {}),
+          };
+        })
       );
       if (selectedInfo.parentKind === 'slide') {
         canvasActionRef.current?.showResizeGuides(b, nextW);

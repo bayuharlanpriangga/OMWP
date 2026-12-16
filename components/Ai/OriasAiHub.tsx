@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import { uid } from '@/lib/page/page-presentation';
+import { uid } from '@/lib/page/presentation';
 import type { ChatMessage, PresenterPrefs, ThemeId } from '@/lib/deck-types';
-import type { ByokKeyEntry } from '@/lib/ai/ai-providers';
+import type { ByokKeyEntry } from '@/lib/ai/providers';
 import { ApiKeysModal } from './ApiKeysModal';
 import { OriasAi } from './OriasAi';
 import { ProviderModal } from './ProviderModal';

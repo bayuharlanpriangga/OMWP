@@ -17,8 +17,8 @@ import {
   verifyKeyDirectClient,
   type AiProviderId,
   type ByokKeyEntry,
-} from '@/lib/ai/ai-providers';
-import { uid } from '@/lib/presentation/presentation-utils';
+} from '@/lib/ai/providers';
+import { uid } from '@/lib/presentation/utils';
 import { ProviderIcon } from './ProviderBadge';
 
 interface ApiKeysModalProps {

@@ -7,35 +7,38 @@ import {
   clamp,
   getSlideHeaderTitle,
   syncSlideModals,
-} from '@/lib/page/page-presentation';
+} from '@/lib/page/presentation';
 import {
   computeReflowPositions,
+  computeVisualOrder,
+  measureBlockExpandedMetrics,
   stripMarkup,
-} from '@/lib/page/page-present/page-present';
+} from '@/lib/page/present/present';
 import type { Block, Slide, ThemeId, WorkspaceMode } from '@/lib/deck-types';
 import { useDeckStorage } from '@/hooks/use-deck-storage';
 import { useDeckActions } from '@/hooks/use-deck-actions';
 import { useLayoutInspector } from '@/hooks/use-layout-inspector';
 import { useOriasAi } from '@/hooks/use-orias-ai';
 import { OriasAiHub } from '../Ai/OriasAiHub';
-import { ThemeBackdrop } from '../Theme/ThemeBackdrop';
-import { ThemeModal } from '../Theme/ThemeModal';
-import { MarkupText } from '../Page/PageEdit/PageEditMarkupText';
-import { MarkupTextModal } from '../Page/PageEdit/PageEditMarkupTextModal';
-import { PageContentEditor } from '../Page/PageEdit/PageEdit';
-import { TableView } from '../Page/PageEdit/PageEditTable/PageEditTableView';
-import { LayoutSlideStrip } from '../Page/PageLayout/PageLayoutSlideStrip';
-import { PageLayoutEditor } from '../Page/PageLayout/PageLayout';
-import { PageLayoutEditorPanel } from '../Page/PageLayout/PageLayoutPanel';
+import { ThemeBackdrop } from '../Theme/Backdrop';
+import { ThemeCardEmblem } from '../Theme/CardEmblem';
+import { ThemeModal } from '../Theme/Modal';
+import { MarkupText } from '../Page/Edit/MarkupText';
+import { MarkupTextModal } from '../Page/Edit/MarkupTextModal';
+import { PageContentEditor } from '../Page/Edit/Edit';
+import { TableView } from '../Page/Edit/Table/View';
+import { LayoutSlideStrip } from '../Page/Layout/SlideStrip';
+import { PageLayoutEditor } from '../Page/Layout/Layout';
+import { PageLayoutEditorPanel } from '../Page/Layout/Panel';
 import {
   SystemsConfirmDialog,
   type SystemsConfirmDialogState,
-} from '../Systems/SystemsConfirmDialog';
-import { PresentationChart } from './PresentationChart';
-import { ImageLightbox } from './PresentationImageView';
-import { SlideNav } from './PresentationSlideNavigation';
-import { SystemsToastBanner } from '../Systems/SystemsToastBanner';
-import { TopBar } from './PresentationTopBar';
+} from '../Systems/ConfirmDialog';
+import { PresentationChart } from './Chart';
+import { ImageLightbox } from './ImageView';
+import { SlideNav } from './SlideNavigation';
+import { SystemsToastBanner } from '../Systems/ToastBanner';
+import { TopBar } from './TopBar';
 
 interface SlideBlockContentProps {
   block: Block;
@@ -144,6 +147,7 @@ export function SlideBlockContent({
     const badgeLabel = b.badge?.trim() ? b.badge : String(ddNumber);
     return (
       <div className={`card ${isOpen ? 'open' : ''}`}>
+        <ThemeCardEmblem theme={theme} variant="dd" />
         {live ? (
           <button
             type="button"
@@ -152,7 +156,7 @@ export function SlideBlockContent({
             onClick={() => onToggleBlockOpen?.(b.id, b)}
           >
             <span className="n">{badgeLabel}</span>
-            <span className="flex-1 text-left">
+            <span className="flex-1 text-left pr-8">
               {stripMarkup(b.text) || 'Poin'}
             </span>
             <ChevronRight
@@ -165,7 +169,7 @@ export function SlideBlockContent({
         ) : (
           <div className="ch">
             <span className="n">{badgeLabel}</span>
-            <span className="flex-1 text-left">
+            <span className="flex-1 text-left pr-8">
               {stripMarkup(b.text) || 'Poin'}
             </span>
             <ChevronRight className="w-4 h-4 ml-auto shrink-0" aria-hidden="true" />
@@ -176,7 +180,7 @@ export function SlideBlockContent({
           <motion.div
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: theme === 'auditor' ? 0.25 : 0.16 }}
+            transition={{ duration: 0.16 }}
             className={`cb ${b.align ? `a-${b.align}` : ''}`}
           >
             {b.detail ? (
@@ -199,6 +203,7 @@ export function SlideBlockContent({
     let childDd = 0;
     return (
       <div className="card box">
+        <ThemeCardEmblem theme={theme} variant="box" />
         {b.title && (
           <div className="bt">
             <MarkupText
@@ -267,6 +272,7 @@ export function SlideBlockContent({
     return (
       <PresentationChart
         block={b}
+        theme={theme}
         live={live}
         interactive={live}
         onTermClick={onTermClick}
@@ -337,6 +343,11 @@ export function PagePresent({
   const isFree =
     slide.blocks.length > 0 && slide.blocks.every((b) => b.y != null);
 
+  const visualOrder = React.useMemo(
+    () => (isFree ? computeVisualOrder(slide.blocks) : null),
+    [isFree, slide.blocks]
+  );
+
   const applyPresentGeometry = React.useCallback(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -362,17 +373,15 @@ export function PagePresent({
       .map((b) => {
         const el = children.find((c) => c.dataset.id === b.id);
         if (!el || b.y == null) return null;
-        let extra = 0;
-        el.querySelectorAll('.card.open > .cb, .concl').forEach((node) => {
-          extra += (node as HTMLElement).offsetHeight + 14;
-        });
+        const { collapsedHeight, extraExpandedHeight } =
+          measureBlockExpandedMetrics(el);
         return {
           id: b.id,
           x: b.x ?? 0,
           y: b.y,
           w: b.w,
-          collapsedHeight: el.offsetHeight - extra,
-          extraExpandedHeight: extra,
+          collapsedHeight,
+          extraExpandedHeight,
         };
       })
       .filter((x): x is NonNullable<typeof x> => x !== null);
@@ -448,13 +457,53 @@ export function PagePresent({
   }, [slide, openBlockIds, applyPresentGeometry]);
 
   React.useEffect(() => {
-    const onResize = () => applyPresentGeometry();
-    window.addEventListener('resize', onResize);
+    let rafId: number | null = null;
+    const scheduleGeometry = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        applyPresentGeometry();
+      });
+    };
+
+    window.addEventListener('resize', scheduleGeometry);
     if (document.fonts && document.fonts.ready) {
-      void document.fonts.ready.then(applyPresentGeometry);
+      void document.fonts.ready.then(scheduleGeometry);
     }
-    return () => window.removeEventListener('resize', onResize);
-  }, [applyPresentGeometry]);
+
+    let ro: ResizeObserver | null = null;
+    const root = rootRef.current;
+    if (root && typeof ResizeObserver !== 'undefined') {
+      let lastRootWidth = root.offsetWidth;
+      ro = new ResizeObserver((entries) => {
+        let shouldUpdate = false;
+        for (const entry of entries) {
+          if (entry.target === root) {
+            const nextWidth = Math.round(entry.contentRect.width);
+            if (nextWidth !== lastRootWidth) {
+              lastRootWidth = nextWidth;
+              shouldUpdate = true;
+            }
+          } else {
+            shouldUpdate = true;
+          }
+        }
+        if (shouldUpdate) {
+          scheduleGeometry();
+        }
+      });
+      ro.observe(root);
+      Array.from(root.children).forEach((el) => {
+        if (el.classList.contains('blk')) ro?.observe(el);
+      });
+    }
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', scheduleGeometry);
+      ro?.disconnect();
+    };
+  }, [applyPresentGeometry, slide.id, slide.blocks.length]);
 
   let ddCounter = 0;
   const enterX =
@@ -466,7 +515,7 @@ export function PagePresent({
       initial={slideDirection ? { opacity: 0, x: enterX } : { opacity: 0.96 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{
-        duration: theme === 'auditor' ? 0.35 : theme === 'default' ? 0.22 : 0.25,
+        duration: theme === 'default' ? 0.22 : 0.25,
         ease: [0.22, 1, 0.36, 1],
       }}
       className={`slide ${slide.vc && !isFree ? 'vc' : ''}`}
@@ -482,7 +531,7 @@ export function PagePresent({
           <div className="col-span-12 flex flex-col items-center justify-center min-h-[260px] text-center px-4 opacity-60">
             <p className="text-base font-medium m-0">Slide masih kosong.</p>
             <p className="text-sm mt-1 m-0">
-              Klik tombol Isi di kanan atas untuk mulai menambahkan materi.
+              Klik tombol Edit di kanan atas untuk mulai menambahkan materi.
             </p>
           </div>
         )}
@@ -490,11 +539,12 @@ export function PagePresent({
           const ddNumber = b.t === 'dd' ? ++ddCounter : 0;
           const freeStyle: React.CSSProperties =
             isFree && b.y != null
-              ? {
+              ? ({
                   left: `${clamp(b.x ?? 0, 0, 100 - (b.w / 12) * 100)}%`,
                   top: `${b.y}px`,
                   width: `${(b.w / 12) * 100}%`,
-                }
+                  '--mob-ord': visualOrder?.[b.id] ?? 0,
+                } as React.CSSProperties)
               : {
                   gridColumn: `span ${clamp(Math.round(b.w), 1, 12)}`,
                 };

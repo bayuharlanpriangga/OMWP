@@ -48,26 +48,6 @@
   --font-code: var(--font-mono), ui-monospace, monospace;
 }
 
-:root[data-theme="auditor"] {
-  --bg: #f4f6f9;
-  --fg: #1b2430;
-  --card: #ffffff;
-  --ln: #14243d;
-  --acc: #b08d3c;
-  --acc2: #14243d;
-  --acc3: #14243d;
-  --mut: #5b6677;
-  --r: 6px;
-  --sb-track: rgba(20, 36, 61, 0.045);
-  --sb-track-line: rgba(20, 36, 61, 0.14);
-  --sb-thumb: rgba(20, 36, 61, 0.34);
-  --sb-thumb-hover: #b08d3c;
-  --sb-thumb-border: transparent;
-  --sb-radius: 999px;
-  --font-display: var(--font-serif), Georgia, serif;
-  --font-body: var(--font-jakarta), system-ui, sans-serif;
-}
-
 :root[data-theme="cyberpunk"] {
   --bg: #090612;
   --fg: #f3e8ff;
@@ -279,21 +259,21 @@
 }
 
 :root[data-theme="zodiac"] {
-  --bg: #070b1a;
+  --bg: #050816;
   --fg: #faf6eb;
-  --card: rgba(10, 17, 42, 0.92);
-  --ln: #d4af37;
-  --acc: #e5c158;
-  --acc2: #334e78;
-  --acc3: #111b3d;
+  --card: rgba(12, 19, 50, 0.84);
+  --ln: #f5c84c;
+  --acc: #f5c84c;
+  --acc2: #4f46e5;
+  --acc3: #141e4a;
   --mut: #cbd5e1;
-  --r: 6px;
-  --sb-track: rgba(212, 175, 55, 0.08);
-  --sb-track-line: rgba(212, 175, 55, 0.25);
-  --sb-thumb: #d4af37;
+  --r: 8px;
+  --sb-track: rgba(245, 200, 76, 0.08);
+  --sb-track-line: rgba(245, 200, 76, 0.26);
+  --sb-thumb: #f5c84c;
   --sb-thumb-hover: #fde047;
-  --sb-thumb-border: #070b1a;
-  --sb-radius: 3px;
+  --sb-thumb-border: #050816;
+  --sb-radius: 4px;
   --font-display: var(--font-ghost-display), var(--font-serif), Georgia, serif;
   --font-body: var(--font-orias-sans), system-ui, sans-serif;
   --font-code: var(--font-mono), ui-monospace, monospace;
@@ -358,6 +338,27 @@
   --sb-thumb-border: transparent;
   --sb-radius: 3px;
   --font-display: var(--font-astro-display), var(--font-orias-sans), system-ui, sans-serif;
+  --font-body: var(--font-orias-sans), system-ui, sans-serif;
+  --font-code: var(--font-hacker), var(--font-mono), ui-monospace, monospace;
+}
+
+:root[data-theme="tax"] {
+  --bg: #040b18;
+  --fg: #f6f4ee;
+  --card: rgba(7, 19, 40, 0.86);
+  --ln: #e6b84c;
+  --acc: #e6b84c;
+  --acc2: #38bdf8;
+  --acc3: #10b981;
+  --mut: #cbd5e1;
+  --r: 8px;
+  --sb-track: rgba(230, 184, 76, 0.08);
+  --sb-track-line: rgba(230, 184, 76, 0.24);
+  --sb-thumb: #e6b84c;
+  --sb-thumb-hover: #f5d37a;
+  --sb-thumb-border: #040b18;
+  --sb-radius: 3px;
+  --font-display: var(--font-ghost-display), var(--font-serif), Georgia, serif;
   --font-body: var(--font-orias-sans), system-ui, sans-serif;
   --font-code: var(--font-hacker), var(--font-mono), ui-monospace, monospace;
 }
@@ -431,12 +432,6 @@
   z-index: 25;
 }
 
-[data-theme="auditor"] .pres-top {
-  background: transparent;
-  color: #14243d;
-  border-bottom: 0;
-}
-
 .pres-brand {
   font-family: var(--font-display);
   font-weight: 700;
@@ -446,11 +441,6 @@
   text-overflow: ellipsis;
   min-width: 0;
   max-width: min(420px, 55vw);
-}
-
-[data-theme="auditor"] .pres-brand {
-  font-weight: 600;
-  letter-spacing: 0.01em;
 }
 
 /* Buttons */
@@ -491,49 +481,6 @@
   color: #111111;
 }
 
-[data-theme="auditor"] .pbtn {
-  border: 1px solid #c5ccd8;
-  border-radius: 6px;
-  background: #ffffff;
-  color: #14243d;
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
-  font-weight: 500;
-}
-
-[data-theme="auditor"] .pbtn:hover:not(:disabled) {
-  background: #f3f6fb;
-}
-
-[data-theme="auditor"] .pbtn:active:not(:disabled) {
-  transform: none;
-  box-shadow: none;
-  background: #eef2f8;
-}
-
-[data-theme="auditor"] .pbtn.on {
-  background: #14243d;
-  color: #ffffff;
-  border-color: #14243d;
-}
-
-[data-theme="auditor"] .pres-top .pbtn {
-  background: #ffffff;
-  color: #14243d;
-  border-color: #c5ccd8;
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
-}
-
-[data-theme="auditor"] .pres-top .pbtn:hover:not(:disabled) {
-  background: #f3f6fb;
-}
-
-[data-theme="auditor"] .pres-top .pbtn.on {
-  background: #14243d;
-  border-color: #14243d;
-  color: #ffffff;
-  font-weight: 600;
-}
-
 .pres-top .pbtn.sm {
   height: 34px;
   min-width: 34px;
@@ -561,9 +508,13 @@
   display: flex;
   flex-direction: column;
   padding: 20px 16px 36px;
-  max-width: 1020px;
+  max-width: none;
   width: 100%;
   margin: 0 auto;
+}
+
+.pres-main.m-edit {
+  max-width: 1020px;
 }
 
 .pres-main.m-layout {
@@ -592,6 +543,7 @@
   .cv.root.free > .blk {
     position: static !important;
     width: 100% !important;
+    order: var(--mob-ord, 0);
   }
 }
 
@@ -734,54 +686,24 @@
   clip-path: polygon(0 100%, 0 16%, 84% 100%);
 }
 
-/* Auditor full-page backdrop: seamless cool slate with fixed navy & gold architectural bevels */
-[data-theme="auditor"] .theme-backdrop .tb-a {
-  top: 0;
-  right: 0;
-  width: clamp(190px, 24vw, 360px);
-  height: clamp(190px, 24vw, 360px);
-  background: rgba(20, 36, 61, 0.045);
-  border: 0;
-  box-shadow: none;
-  opacity: 1;
-  clip-path: polygon(100% 0, 14% 0, 100% 86%);
+/* Brutalis animated canvas backdrop */
+[data-theme="brutal"] .theme-backdrop {
+  background: #fff4d6;
 }
 
-[data-theme="auditor"] .theme-backdrop .tb-b {
-  top: 0;
-  right: 0;
-  width: clamp(115px, 14.5vw, 220px);
-  height: clamp(115px, 14.5vw, 220px);
-  background: rgba(176, 141, 60, 0.085);
-  border: 0;
-  opacity: 1;
-  clip-path: polygon(100% 0, 36% 0, 100% 64%);
+[data-theme="brutal"] .theme-backdrop .tb-brutal-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
-[data-theme="auditor"] .theme-backdrop .tb-c {
-  top: 78px;
-  left: 26px;
-  bottom: auto;
-  right: auto;
-  width: 38px;
-  height: 38px;
-  background: transparent;
-  border: 0;
-  border-top: 2px solid #b08d3c;
-  border-left: 2px solid #b08d3c;
-  transform: none;
-  opacity: 0.55;
-}
-
-[data-theme="auditor"] .theme-backdrop .tb-d {
-  bottom: 0;
-  left: 0;
-  right: auto;
-  width: clamp(150px, 20vw, 300px);
-  height: clamp(150px, 20vw, 300px);
-  background: rgba(20, 36, 61, 0.038);
-  opacity: 1;
-  clip-path: polygon(0 100%, 0 18%, 82% 100%);
+[data-theme="brutal"] .theme-backdrop .tb-a,
+[data-theme="brutal"] .theme-backdrop .tb-b,
+[data-theme="brutal"] .theme-backdrop .tb-c,
+[data-theme="brutal"] .theme-backdrop .tb-d {
+  display: none;
 }
 
 @media (max-width: 1180px) {
@@ -792,10 +714,7 @@
     opacity: 0.42;
   }
   [data-theme="default"] .theme-backdrop .tb-a,
-  [data-theme="default"] .theme-backdrop .tb-d,
-  [data-theme="auditor"] .theme-backdrop .tb-a,
-  [data-theme="auditor"] .theme-backdrop .tb-b,
-  [data-theme="auditor"] .theme-backdrop .tb-d {
+  [data-theme="default"] .theme-backdrop .tb-d {
     opacity: 0.82;
   }
 }
@@ -861,36 +780,6 @@
     height: 112px;
     opacity: 0.85;
   }
-  [data-theme="auditor"] .theme-backdrop .tb-a {
-    top: 0;
-    right: 0;
-    width: 140px;
-    height: 140px;
-    box-shadow: none;
-    opacity: 1;
-  }
-  [data-theme="auditor"] .theme-backdrop .tb-b {
-    top: 0;
-    right: 0;
-    width: 88px;
-    height: 88px;
-    opacity: 1;
-  }
-  [data-theme="auditor"] .theme-backdrop .tb-c {
-    top: 106px;
-    left: 10px;
-    bottom: auto;
-    width: 22px;
-    height: 22px;
-    opacity: 0.42;
-  }
-  [data-theme="auditor"] .theme-backdrop .tb-d {
-    bottom: 0;
-    left: 0;
-    width: 108px;
-    height: 108px;
-    opacity: 1;
-  }
 }
 
 /* Cards & blocks */
@@ -904,18 +793,6 @@
 
 .card.open {
   box-shadow: 5px 5px 0 var(--acc);
-}
-
-[data-theme="auditor"] .card {
-  border: 1px solid #d5dbe5;
-  border-top: 3px solid #14243d;
-  border-radius: 6px;
-  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
-}
-
-[data-theme="auditor"] .card.open {
-  border-top-color: #b08d3c;
-  box-shadow: 0 8px 22px rgba(16, 24, 40, 0.12);
 }
 
 .ch {
@@ -955,43 +832,14 @@
   background: var(--acc);
 }
 
-[data-theme="auditor"] .ch {
-  padding: 14px 16px 16px 16px;
-  min-height: 54px;
-  font-weight: 600;
-}
-
-[data-theme="auditor"] .ch .n {
-  border: 0;
-  border-radius: 4px;
-  background: #14243d;
-  color: #ffffff;
-  font-family: var(--font-code);
-}
-
-[data-theme="auditor"] .card.open .n {
-  background: #b08d3c;
-  color: #14243d;
-}
-
 .cb {
   margin: 0 14px 14px;
   padding-top: 12px;
   border-top: 3px dashed var(--ln);
 }
 
-[data-theme="auditor"] .cb {
-  margin: 0 16px 16px;
-  padding-top: 14px;
-  border-top: 1px solid #e1e6ee;
-}
-
 .box {
   padding: 16px;
-}
-
-[data-theme="auditor"] .box {
-  padding: 16px 18px 18px 18px;
 }
 
 .bt {
@@ -1011,13 +859,6 @@
 
 .cv > .blk:first-child > .bt.bt-sub {
   margin-top: 0;
-}
-
-[data-theme="auditor"] .bt {
-  color: #14243d;
-  font-weight: 600;
-  border-bottom: 1px solid #e1e6ee;
-  padding-bottom: 8px;
 }
 
 /* Presentation Tables */
@@ -1069,44 +910,6 @@
 .ptbl th + th,
 .ptbl td + td {
   border-left: 2px solid var(--ln);
-}
-
-[data-theme="auditor"] .ptbl-wrap {
-  padding: 0 0 5px 0;
-}
-
-[data-theme="auditor"] .ptbl {
-  border: 1px solid #d5dbe5;
-  border-top: 3px solid #14243d;
-  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
-  background: #ffffff;
-}
-
-[data-theme="auditor"] .ptbl th {
-  background: #14243d;
-  color: #ffffff;
-  font-weight: 600;
-  border-bottom: 2px solid #b08d3c;
-  padding-top: 11px;
-  padding-bottom: 11px;
-}
-
-[data-theme="auditor"] .ptbl td {
-  border-bottom: 1px solid #e1e6ee;
-  padding-top: 11px;
-  padding-bottom: 11px;
-}
-
-[data-theme="auditor"] .ptbl tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-[data-theme="auditor"] .ptbl th + th {
-  border-left: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-[data-theme="auditor"] .ptbl td + td {
-  border-left: 1px solid #e1e6ee;
 }
 
 @media (max-width: 639px) {
@@ -1340,21 +1143,6 @@
   border-bottom-color: var(--ln);
 }
 
-[data-theme="auditor"] .term {
-  background: #f4edd9;
-  color: #14243d;
-  border-bottom: 2px solid #b08d3c;
-  border-radius: 3px;
-  font-weight: 600;
-  padding: 0 4px;
-}
-
-[data-theme="auditor"] .term.mt {
-  background: #e6ecf5;
-  color: #14243d;
-  border-bottom: 2px solid #14243d;
-}
-
 /* Conclusion callout */
 .concl {
   margin-top: 12px;
@@ -1366,21 +1154,6 @@
   box-shadow: 5px 5px 0 var(--ln);
   font-weight: 500;
   line-height: 1.5;
-}
-
-[data-theme="auditor"] .concl {
-  background: #eef2f8;
-  color: #14243d;
-  border: 1px solid #d5dbe5;
-  border-top: 3px solid #14243d;
-  padding: 16px 18px 18px 18px;
-  border-radius: 6px;
-  box-shadow: none;
-  font-weight: 500;
-}
-
-[data-theme="auditor"] .cv .pbtn {
-  padding: 9px 16px;
 }
 
 /* Bottom Dock & Navigation Bar */
@@ -1399,11 +1172,6 @@
   border-top: 0;
 }
 
-[data-theme="auditor"] .pres-nav {
-  background: transparent;
-  border-top: 0;
-}
-
 .prog {
   flex: 1;
   height: 14px;
@@ -1418,16 +1186,6 @@
   height: 100%;
   background: var(--acc);
   transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-[data-theme="auditor"] .prog {
-  height: 6px;
-  border: 0;
-  background: #dfe4ec;
-}
-
-[data-theme="auditor"] .prog-bar {
-  background: #b08d3c;
 }
 
 .cnt {
@@ -1460,13 +1218,6 @@
   transform: translateY(-2px);
 }
 
-[data-theme="auditor"] .pres-fab {
-  background: #14243d;
-  color: #ffffff;
-  border: 0;
-  box-shadow: 0 4px 14px rgba(16, 24, 40, 0.3);
-}
-
 .ai-bubble {
   position: fixed;
   right: 16px;
@@ -1483,12 +1234,6 @@
   overflow: hidden;
 }
 
-[data-theme="auditor"] .ai-bubble {
-  border: 1px solid #cfd5de;
-  border-radius: 10px;
-  box-shadow: 0 14px 36px rgba(16, 24, 40, 0.22);
-}
-
 .ai-bh {
   display: flex;
   align-items: center;
@@ -1498,12 +1243,6 @@
   color: #111111;
   border-bottom: 3px solid var(--ln);
   font-weight: 700;
-}
-
-[data-theme="auditor"] .ai-bh {
-  background: #14243d;
-  color: #ffffff;
-  border-bottom: 0;
 }
 
 .ai-mini-bubble {
@@ -1536,17 +1275,6 @@
   transform: rotate(45deg);
 }
 
-[data-theme="auditor"] .ai-mini-bubble {
-  border: 1px solid #cfd5de;
-  border-radius: 10px;
-  box-shadow: 0 12px 32px rgba(16, 24, 40, 0.2);
-}
-
-[data-theme="auditor"] .ai-mini-bubble::after {
-  border-right: 1px solid #cfd5de;
-  border-bottom: 1px solid #cfd5de;
-}
-
 .ai-msg {
   padding: 10px 12px;
   border: 3px solid var(--ln);
@@ -1573,17 +1301,6 @@
   color: #7f1d1d;
 }
 
-[data-theme="auditor"] .ai-msg {
-  border: 1px solid #d5dbe5;
-  border-radius: 10px;
-}
-
-[data-theme="auditor"] .ai-msg.user {
-  background: #14243d;
-  color: #ffffff;
-  border-color: #14243d;
-}
-
 /* Inputs & Editor */
 .pinput,
 .ptarea,
@@ -1605,24 +1322,6 @@
 .pselect:focus-visible {
   outline: none;
   border-color: var(--acc);
-}
-
-[data-theme="auditor"] .pinput,
-[data-theme="auditor"] .ptarea,
-[data-theme="auditor"] .pselect {
-  border: 1px solid #c5ccd8;
-  border-radius: 6px;
-}
-
-[data-theme="auditor"] .pinput:focus,
-[data-theme="auditor"] .pinput:focus-visible,
-[data-theme="auditor"] .ptarea:focus,
-[data-theme="auditor"] .ptarea:focus-visible,
-[data-theme="auditor"] .pselect:focus,
-[data-theme="auditor"] .pselect:focus-visible {
-  outline: none;
-  border-color: var(--acc);
-  box-shadow: 0 0 0 1px var(--acc);
 }
 
 .pinput-bt {
@@ -1661,12 +1360,6 @@
 [data-theme="default"] .pinput-bt {
   color: #0D0D0D;
   border-bottom: 1px solid #A9C6DC;
-  padding-bottom: 8px;
-}
-
-[data-theme="auditor"] .pinput-bt {
-  color: #14243d;
-  border-bottom: 1px solid #e1e6ee;
   padding-bottom: 8px;
 }
 
@@ -1748,6 +1441,12 @@
   padding-bottom: 8px;
 }
 
+[data-theme="tax"] .pinput-bt {
+  color: #f5d37a;
+  border-bottom: 1px solid rgba(230, 184, 76, 0.44);
+  padding-bottom: 8px;
+}
+
 [data-theme] .pinput-bt:focus,
 [data-theme] .pinput-bt:focus-visible {
   border-bottom-color: var(--acc);
@@ -1758,10 +1457,6 @@
   border-radius: 10px;
   padding: 12px;
   background: rgba(128, 128, 128, 0.05);
-}
-
-[data-theme="auditor"] .ec {
-  border: 1px dashed #9aa6b8;
 }
 
 /* Layout Mode Handles & Inspector */
@@ -1863,26 +1558,6 @@
 [data-theme="default"] .im-frame .im {
   border: 1px solid rgba(79, 122, 153, 0.28);
   border-radius: 1px;
-}
-
-[data-theme="auditor"] .im-frame {
-  padding: 10px;
-  border: 1px solid #d5dbe5;
-  border-top: 3px solid #14243d;
-  border-radius: 6px;
-  background: #ffffff;
-  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.08);
-}
-
-[data-theme="auditor"] .im-frame-btn:hover {
-  transform: none;
-  border-top-color: #b08d3c;
-  box-shadow: 0 8px 20px rgba(16, 24, 40, 0.12);
-}
-
-[data-theme="auditor"] .im-frame .im {
-  border: 1px solid #e1e6ee;
-  border-radius: 3px;
 }
 
 [data-theme="cyberpunk"] .im-frame {
@@ -2272,6 +1947,54 @@
   border-radius: 3px;
 }
 
+[data-theme="tax"] .im-frame {
+  padding: 11px;
+  border: 1px solid rgba(230, 184, 76, 0.56);
+  border-top: 2px solid #f5d37a;
+  border-bottom: 1.5px solid rgba(56, 189, 248, 0.34);
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, #fef08a, #e6b84c) top 4px left 4px / 14px 2px no-repeat,
+    linear-gradient(180deg, #fef08a, #e6b84c) top 4px left 4px / 2px 14px no-repeat,
+    linear-gradient(270deg, #fef08a, #e6b84c) top 4px right 4px / 14px 2px no-repeat,
+    linear-gradient(180deg, #fef08a, #e6b84c) top 4px right 4px / 2px 14px no-repeat,
+    linear-gradient(90deg, #e6b84c, #38bdf8) bottom 4px left 4px / 14px 2px no-repeat,
+    linear-gradient(0deg, #e6b84c, transparent) bottom 4px left 4px / 2px 14px no-repeat,
+    linear-gradient(270deg, #e6b84c, #38bdf8) bottom 4px right 4px / 14px 2px no-repeat,
+    linear-gradient(0deg, #e6b84c, transparent) bottom 4px right 4px / 2px 14px no-repeat,
+    radial-gradient(ellipse 90% 80% at 50% 0%, rgba(24, 58, 118, 0.54), rgba(4, 11, 24, 0.96) 100%);
+  box-shadow:
+    0 20px 44px -10px rgba(1, 5, 14, 0.86),
+    0 0 26px -6px rgba(230, 184, 76, 0.2),
+    inset 0 1px 0 rgba(255, 251, 235, 0.28);
+}
+
+[data-theme="tax"] .im-frame::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(135deg, #fffbeb, #f5d37a, #34d399);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  box-shadow: 0 0 8px rgba(245, 211, 122, 0.72);
+  pointer-events: none;
+}
+
+[data-theme="tax"] .im-frame-btn:hover {
+  transform: translateY(-2px);
+  border-color: #fef08a;
+  box-shadow:
+    0 24px 48px -10px rgba(1, 5, 14, 0.92),
+    0 0 32px -6px rgba(230, 184, 76, 0.34);
+}
+
+[data-theme="tax"] .im-frame .im {
+  border: 1px solid rgba(230, 184, 76, 0.34);
+  border-radius: 2px;
+}
+
 .align-guide {
   position: absolute;
   pointer-events: none;
@@ -2385,30 +2108,12 @@
   color: #111111;
 }
 
-[data-theme="auditor"] .mv,
-[data-theme="auditor"] .rz,
-[data-theme="auditor"] .wb {
-  border: 2px solid #ffffff;
-  background: #14243d;
-  color: #ffffff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-}
-
-[data-theme="auditor"] .rz {
-  background: #b08d3c;
-}
-
 .pres-insp {
   padding: 12px 16px 14px;
   background: var(--bg);
   border-top: 3px solid var(--ln);
   max-height: 36vh;
   overflow: auto;
-}
-
-[data-theme="auditor"] .pres-insp {
-  background: #ffffff;
-  border-top: 1px solid #cfd5de;
 }
 
 /* Modals */
@@ -2432,12 +2137,6 @@
   width: min(560px, 100%);
   max-height: 88vh;
   overflow: auto;
-}
-
-[data-theme="auditor"] .modal-card {
-  border: 1px solid #d5dbe5;
-  border-radius: 10px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
 }
 
 /* Click Burst FX */
@@ -2498,19 +2197,6 @@
   }
 }
 
-.fx-auditor::before {
-  content: "";
-  position: absolute;
-  left: -34px;
-  top: -34px;
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  background: rgba(176, 141, 60, 0.18);
-  border: 1px solid rgba(176, 141, 60, 0.65);
-  animation: fxa 0.55s ease-out forwards;
-}
-
 @keyframes fxa {
   from {
     transform: scale(0.15);
@@ -2538,13 +2224,6 @@
   50% {
     opacity: 0;
   }
-}
-
-[data-theme="auditor"] .ai-cur {
-  width: 2px;
-  border: 0;
-  background: #b08d3c;
-  animation: cura 1s ease-in-out infinite;
 }
 
 @keyframes cura {
@@ -3039,11 +2718,6 @@
 
 :root[data-theme="brutal"] .pres-scroll::-webkit-scrollbar-track {
   border-left: 2px solid #111111;
-}
-
-:root[data-theme="auditor"] .pres-scroll::-webkit-scrollbar-thumb:active {
-  background: #14243d;
-  background-clip: padding-box;
 }
 
 :root[data-theme="default"] .pres-scroll::-webkit-scrollbar-thumb:active {
@@ -7413,12 +7087,12 @@
    ========================================================================== */
 
 [data-theme="zodiac"] body {
-  background: #070b1a;
+  background: #050816;
   color: #faf6eb;
 }
 
 [data-theme="zodiac"] .theme-backdrop {
-  background: #070b1a;
+  background: #050816;
 }
 
 [data-theme="zodiac"] .theme-backdrop .tb-zodiac-canvas {
@@ -7434,10 +7108,10 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    ellipse at 50% 45%,
-    rgba(7, 11, 26, 0.08) 0%,
-    rgba(6, 10, 24, 0.34) 72%,
-    rgba(4, 6, 16, 0.62) 100%
+    ellipse at 52% 46%,
+    rgba(5, 8, 22, 0.02) 0%,
+    rgba(5, 8, 22, 0.22) 74%,
+    rgba(3, 5, 14, 0.5) 100%
   );
   pointer-events: none;
 }
@@ -7460,76 +7134,86 @@
 [data-theme="zodiac"] .pres-brand {
   color: #faf6eb;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-shadow: 0 2px 10px rgba(4, 6, 18, 0.94), 0 0 14px rgba(212, 175, 55, 0.36);
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 12px rgba(4, 6, 18, 0.94), 0 0 18px rgba(245, 200, 76, 0.45);
 }
 
 [data-theme="zodiac"] .pbtn {
-  border: 1.5px solid rgba(212, 175, 55, 0.56);
-  border-radius: 6px;
-  background: rgba(10, 17, 42, 0.92);
+  border: 1.5px solid rgba(245, 200, 76, 0.56);
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(16, 26, 66, 0.86), rgba(7, 11, 28, 0.92));
+  backdrop-filter: blur(10px);
   color: #faf6eb;
-  box-shadow: 0 4px 14px rgba(4, 6, 18, 0.56);
+  box-shadow: 0 6px 18px rgba(4, 6, 18, 0.58), inset 0 1px 0 rgba(253, 224, 71, 0.16);
   font-weight: 600;
 }
 
 [data-theme="zodiac"] .pbtn:hover:not(:disabled) {
-  background: rgba(51, 78, 120, 0.48);
+  background: linear-gradient(145deg, rgba(55, 65, 145, 0.72), rgba(16, 24, 62, 0.92));
   border-color: #fde047;
-  box-shadow: 0 0 14px rgba(212, 175, 55, 0.28);
+  box-shadow: 0 0 18px rgba(245, 200, 76, 0.34), 0 0 28px rgba(99, 102, 241, 0.24);
 }
 
 [data-theme="zodiac"] .pbtn:active:not(:disabled) {
   transform: translateY(1px);
-  box-shadow: 0 0 8px rgba(212, 175, 55, 0.22);
+  box-shadow: 0 0 10px rgba(245, 200, 76, 0.26);
 }
 
 [data-theme="zodiac"] .pbtn.on {
-  background: #d4af37;
-  color: #070b1a;
-  border-color: #fde047;
+  background: linear-gradient(135deg, #d4af37, #fde047);
+  color: #050816;
+  border-color: #fef3c7;
   font-weight: 700;
-  box-shadow: 0 0 16px rgba(212, 175, 55, 0.42);
+  box-shadow: 0 0 22px rgba(245, 200, 76, 0.52);
 }
 
 [data-theme="zodiac"] .pbtn.on:hover:not(:disabled) {
-  background: #e5c158;
-  border-color: #fef3c7;
+  background: linear-gradient(135deg, #f5c84c, #fef08a);
+  border-color: #ffffff;
 }
 
 [data-theme="zodiac"] .pres-top .pbtn {
-  background: rgba(10, 17, 42, 0.88);
+  background: linear-gradient(145deg, rgba(16, 26, 66, 0.82), rgba(7, 11, 28, 0.88));
+  backdrop-filter: blur(10px);
   color: #faf6eb;
-  border-color: rgba(212, 175, 55, 0.52);
-  box-shadow: none;
+  border-color: rgba(245, 200, 76, 0.5);
+  box-shadow: 0 4px 14px rgba(4, 6, 18, 0.42);
 }
 
 [data-theme="zodiac"] .pres-top .pbtn:hover:not(:disabled) {
-  background: rgba(51, 78, 120, 0.45);
+  background: linear-gradient(145deg, rgba(55, 65, 145, 0.65), rgba(16, 24, 62, 0.9));
   border-color: #fde047;
 }
 
 [data-theme="zodiac"] .pres-top .pbtn.on {
-  background: #d4af37;
-  border-color: #fde047;
-  color: #070b1a;
+  background: linear-gradient(135deg, #d4af37, #fde047);
+  border-color: #fef3c7;
+  color: #050816;
   font-weight: 700;
 }
 
 [data-theme="zodiac"] .card {
   position: relative;
-  border: 1px solid rgba(212, 175, 55, 0.44);
-  border-top: 2px solid #d4af37;
-  border-radius: 6px;
-  background: rgba(10, 17, 42, 0.92);
+  border: 1px solid rgba(245, 200, 76, 0.46);
+  border-top: 2px solid #f5c84c;
+  border-radius: 8px;
+  background: linear-gradient(155deg, rgba(15, 24, 64, 0.82), rgba(6, 10, 28, 0.9));
+  backdrop-filter: blur(14px);
   color: #faf6eb;
-  box-shadow: 0 10px 30px rgba(4, 6, 18, 0.68), 0 0 18px rgba(212, 175, 55, 0.12);
+  box-shadow:
+    0 14px 36px rgba(3, 5, 16, 0.72),
+    0 0 24px rgba(79, 70, 229, 0.2),
+    inset 0 1px 0 rgba(253, 224, 71, 0.2);
 }
 
 [data-theme="zodiac"] .card.open {
-  border-color: #e5c158;
+  border-color: #f5c84c;
   border-top-color: #fde047;
-  box-shadow: 0 12px 34px rgba(4, 6, 18, 0.78), 0 0 22px rgba(212, 175, 55, 0.24);
+  box-shadow:
+    0 16px 40px rgba(3, 5, 16, 0.8),
+    0 0 28px rgba(245, 200, 76, 0.28),
+    0 0 44px rgba(79, 70, 229, 0.24),
+    inset 0 1px 0 rgba(254, 240, 138, 0.32);
 }
 
 [data-theme="zodiac"] .ch {
@@ -7540,24 +7224,25 @@
 }
 
 [data-theme="zodiac"] .ch .n {
-  border: 1.5px solid #d4af37;
+  border: 1.5px solid #f5c84c;
   border-radius: 6px;
-  background: rgba(51, 78, 120, 0.36);
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.42), rgba(20, 30, 74, 0.75));
   color: #fde047;
   font-family: var(--font-code);
   font-weight: 700;
+  box-shadow: 0 0 10px rgba(245, 200, 76, 0.22);
 }
 
 [data-theme="zodiac"] .card.open .n {
-  background: #d4af37;
-  border-color: #fde047;
-  color: #070b1a;
+  background: linear-gradient(135deg, #d4af37, #fde047);
+  border-color: #fef3c7;
+  color: #050816;
 }
 
 [data-theme="zodiac"] .cb {
   margin: 0 16px 16px;
   padding-top: 14px;
-  border-top: 1px dashed rgba(212, 175, 55, 0.42);
+  border-top: 1px dashed rgba(245, 200, 76, 0.42);
 }
 
 [data-theme="zodiac"] .box {
@@ -7565,39 +7250,47 @@
 }
 
 [data-theme="zodiac"] .bt {
-  color: #e5c158;
+  color: #fde047;
   font-weight: 600;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.36);
+  border-bottom: 1px solid rgba(245, 200, 76, 0.36);
   padding-bottom: 8px;
+  text-shadow: 0 0 14px rgba(245, 200, 76, 0.25);
 }
 
 [data-theme="zodiac"] .s-l,
 [data-theme="zodiac"] .s-xl,
 [data-theme="zodiac"] .s-xxl {
   color: #faf6eb;
-  text-shadow: 0 2px 14px rgba(4, 6, 18, 0.9), 0 0 18px rgba(212, 175, 55, 0.24);
+  text-shadow:
+    0 2px 16px rgba(3, 5, 16, 0.94),
+    0 0 24px rgba(245, 200, 76, 0.32),
+    0 0 40px rgba(99, 102, 241, 0.26);
 }
 
 [data-theme="zodiac"] .term {
-  background: rgba(212, 175, 55, 0.18);
+  background: rgba(245, 200, 76, 0.2);
   color: #fde047;
-  border-bottom: 2px solid #d4af37;
+  border-bottom: 2px solid #f5c84c;
 }
 
 [data-theme="zodiac"] .term.mt {
-  background: rgba(51, 78, 120, 0.42);
-  color: #93c5fd;
+  background: rgba(79, 70, 229, 0.38);
+  color: #bae6fd;
   border-bottom: 2px solid #60a5fa;
 }
 
 [data-theme="zodiac"] .concl {
-  background: rgba(14, 23, 56, 0.94);
+  background: linear-gradient(145deg, rgba(24, 34, 86, 0.88), rgba(8, 12, 34, 0.94));
+  backdrop-filter: blur(14px);
   color: #faf6eb;
-  border: 1px solid rgba(212, 175, 55, 0.56);
-  border-top: 2px solid #e5c158;
+  border: 1px solid rgba(245, 200, 76, 0.62);
+  border-top: 2px solid #fde047;
   padding: 17px 18px 18px 18px;
-  border-radius: 6px;
-  box-shadow: 0 10px 28px rgba(4, 6, 18, 0.72), 0 0 18px rgba(212, 175, 55, 0.16);
+  border-radius: 8px;
+  box-shadow:
+    0 14px 34px rgba(3, 5, 16, 0.76),
+    0 0 24px rgba(245, 200, 76, 0.22),
+    inset 0 1px 0 rgba(254, 240, 138, 0.24);
 }
 
 [data-theme="zodiac"] .cv .pbtn {
@@ -7609,30 +7302,31 @@
 }
 
 [data-theme="zodiac"] .ptbl {
-  border: 1px solid rgba(212, 175, 55, 0.48);
-  border-radius: 6px;
-  box-shadow: 0 10px 28px rgba(4, 6, 18, 0.68);
-  background: rgba(10, 17, 42, 0.94);
+  border: 1px solid rgba(245, 200, 76, 0.5);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(3, 5, 16, 0.72), 0 0 20px rgba(79, 70, 229, 0.18);
+  background: linear-gradient(160deg, rgba(14, 22, 58, 0.9), rgba(6, 10, 28, 0.94));
+  backdrop-filter: blur(12px);
   color: #faf6eb;
 }
 
 [data-theme="zodiac"] .ptbl th {
-  background: rgba(51, 78, 120, 0.45);
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.36), rgba(20, 30, 74, 0.72));
   color: #fde047;
-  border-bottom: 2px solid #d4af37;
+  border-bottom: 2px solid #f5c84c;
   font-weight: 600;
   padding-top: 11px;
   padding-bottom: 11px;
 }
 
 [data-theme="zodiac"] .ptbl td {
-  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+  border-bottom: 1px solid rgba(245, 200, 76, 0.22);
   padding-top: 11px;
   padding-bottom: 11px;
 }
 
 [data-theme="zodiac"] .ptbl tbody tr:nth-child(even) td {
-  background: rgba(51, 78, 120, 0.14);
+  background: rgba(79, 70, 229, 0.14);
 }
 
 [data-theme="zodiac"] .ptbl tbody tr:last-child td {
@@ -7641,7 +7335,7 @@
 
 [data-theme="zodiac"] .ptbl th + th,
 [data-theme="zodiac"] .ptbl td + td {
-  border-left: 1px solid rgba(212, 175, 55, 0.22);
+  border-left: 1px solid rgba(245, 200, 76, 0.22);
 }
 
 [data-theme="zodiac"] .pres-nav {
@@ -7649,67 +7343,72 @@
   backdrop-filter: none;
   color: #faf6eb;
   border-top: 0;
-  text-shadow: 0 1px 8px rgba(4, 6, 18, 0.92);
+  text-shadow: 0 1px 10px rgba(3, 5, 16, 0.94);
 }
 
 [data-theme="zodiac"] .prog {
   height: 7px;
-  border: 1px solid rgba(212, 175, 55, 0.56);
+  border: 1px solid rgba(245, 200, 76, 0.58);
   border-radius: 999px;
-  background: rgba(7, 11, 26, 0.9);
+  background: rgba(5, 8, 22, 0.88);
 }
 
 [data-theme="zodiac"] .prog-bar {
-  background: linear-gradient(90deg, #334e78, #d4af37, #fde047);
+  background: linear-gradient(90deg, #4f46e5, #f5c84c, #fde047);
+  box-shadow: 0 0 12px rgba(245, 200, 76, 0.5);
 }
 
 [data-theme="zodiac"] .pres-fab {
-  background: linear-gradient(135deg, #b88920, #e5c158);
-  color: #070b1a;
+  background: linear-gradient(135deg, #c79a26, #fde047);
+  color: #050816;
   border: 1.5px solid #fef3c7;
-  box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+  box-shadow: 0 0 22px rgba(245, 200, 76, 0.55);
 }
 
 [data-theme="zodiac"] .pres-fab:hover {
-  background: linear-gradient(135deg, #d4af37, #fde047);
+  background: linear-gradient(135deg, #f5c84c, #fef08a);
 }
 
 [data-theme="zodiac"] .ai-bubble,
 [data-theme="zodiac"] .ai-mini-bubble {
-  border: 1.5px solid #d4af37;
-  border-radius: 8px;
-  background: rgba(10, 17, 42, 0.97);
+  border: 1.5px solid #f5c84c;
+  border-radius: 10px;
+  background: linear-gradient(160deg, rgba(16, 26, 66, 0.94), rgba(6, 10, 28, 0.97));
+  backdrop-filter: blur(14px);
   color: #faf6eb;
-  box-shadow: 0 18px 46px rgba(4, 6, 18, 0.85), 0 0 22px rgba(212, 175, 55, 0.22);
+  box-shadow:
+    0 20px 50px rgba(3, 5, 16, 0.88),
+    0 0 28px rgba(245, 200, 76, 0.24),
+    0 0 42px rgba(79, 70, 229, 0.22);
 }
 
 [data-theme="zodiac"] .ai-mini-bubble::after {
-  background: rgba(10, 17, 42, 0.97);
-  border-right: 1.5px solid #d4af37;
-  border-bottom: 1.5px solid #d4af37;
+  background: rgba(8, 13, 36, 0.97);
+  border-right: 1.5px solid #f5c84c;
+  border-bottom: 1.5px solid #f5c84c;
 }
 
 [data-theme="zodiac"] .ai-bh {
-  background: rgba(51, 78, 120, 0.36);
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.36), rgba(20, 30, 74, 0.72));
   color: #faf6eb;
-  border-bottom: 1.5px solid #d4af37;
+  border-bottom: 1.5px solid #f5c84c;
 }
 
 [data-theme="zodiac"] .ai-msg {
-  border: 1px solid rgba(212, 175, 55, 0.34);
-  border-radius: 6px;
+  border: 1px solid rgba(245, 200, 76, 0.36);
+  border-radius: 8px;
 }
 
 [data-theme="zodiac"] .ai-msg.user {
-  background: rgba(212, 175, 55, 0.22);
+  background: rgba(245, 200, 76, 0.22);
   color: #fefce8;
-  border-color: #e5c158;
+  border-color: #f5c84c;
 }
 
 [data-theme="zodiac"] .ai-msg.ai {
-  background: rgba(14, 23, 56, 0.95);
+  background: rgba(16, 25, 62, 0.92);
   color: #faf6eb;
-  border-color: rgba(147, 197, 253, 0.32);
+  border-color: rgba(147, 197, 253, 0.36);
 }
 
 [data-theme="zodiac"] .ai-msg.err {
@@ -7721,9 +7420,9 @@
 [data-theme="zodiac"] .pinput,
 [data-theme="zodiac"] .ptarea,
 [data-theme="zodiac"] .pselect {
-  border: 1.5px solid rgba(212, 175, 55, 0.52);
-  border-radius: 6px;
-  background: #070b1a;
+  border: 1.5px solid rgba(245, 200, 76, 0.54);
+  border-radius: 8px;
+  background: rgba(5, 8, 22, 0.92);
   color: #faf6eb;
 }
 
@@ -7739,47 +7438,54 @@
 [data-theme="zodiac"] .pselect:focus,
 [data-theme="zodiac"] .pselect:focus-visible {
   border-color: #fde047;
-  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.28);
+  box-shadow: 0 0 0 2px rgba(245, 200, 76, 0.3);
 }
 
 [data-theme="zodiac"] .ec {
-  border: 1.5px dashed rgba(212, 175, 55, 0.56);
-  border-radius: 6px;
-  background: rgba(10, 17, 42, 0.88);
+  border: 1.5px dashed rgba(245, 200, 76, 0.58);
+  border-radius: 8px;
+  background: rgba(12, 20, 52, 0.84);
+  backdrop-filter: blur(10px);
   color: #faf6eb;
 }
 
 [data-theme="zodiac"] .mv,
 [data-theme="zodiac"] .wb {
-  border: 1.5px solid #d4af37;
+  border: 1.5px solid #f5c84c;
   border-radius: 6px;
-  background: #0b1433;
+  background: #0d163a;
   color: #fde047;
 }
 
 [data-theme="zodiac"] .rz {
   border: 1.5px solid #fef3c7;
   border-radius: 6px;
-  background: #d4af37;
-  color: #070b1a;
+  background: #f5c84c;
+  color: #050816;
 }
 
 [data-theme="zodiac"] .pres-insp {
-  background: rgba(10, 17, 42, 0.96);
+  background: rgba(10, 17, 46, 0.94);
+  backdrop-filter: blur(12px);
   color: #faf6eb;
-  border-top: 1.5px solid rgba(212, 175, 55, 0.52);
+  border-top: 1.5px solid rgba(245, 200, 76, 0.52);
 }
 
 [data-theme="zodiac"] .modal-backdrop {
-  background: rgba(4, 6, 18, 0.78);
+  background: rgba(3, 5, 16, 0.8);
+  backdrop-filter: blur(4px);
 }
 
 [data-theme="zodiac"] .modal-card {
-  background: rgba(10, 17, 42, 0.97);
+  background: linear-gradient(155deg, rgba(16, 26, 66, 0.95), rgba(6, 10, 28, 0.97));
+  backdrop-filter: blur(16px);
   color: #faf6eb;
-  border: 1.5px solid #d4af37;
-  border-radius: 8px;
-  box-shadow: 0 20px 55px rgba(4, 6, 18, 0.88), 0 0 28px rgba(212, 175, 55, 0.22);
+  border: 1.5px solid #f5c84c;
+  border-radius: 10px;
+  box-shadow:
+    0 24px 60px rgba(3, 5, 16, 0.9),
+    0 0 34px rgba(245, 200, 76, 0.25),
+    0 0 48px rgba(79, 70, 229, 0.22);
 }
 
 .fx-zodiac::before {
@@ -9132,6 +8838,1456 @@
   background-clip: padding-box;
 }
 
+/* ==========================================================================
+   Tax Theme — Sovereign Fiscal Vault & Civic Architecture
+   ========================================================================== */
+
+[data-theme="tax"] body {
+  background: #040b18;
+  color: #f6f4ee;
+}
+
+[data-theme="tax"] .theme-backdrop {
+  background: #040b18;
+}
+
+[data-theme="tax"] .theme-backdrop .tb-tax-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+[data-theme="tax"] .theme-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 44%,
+    rgba(4, 11, 24, 0.04) 0%,
+    rgba(4, 11, 24, 0.22) 72%,
+    rgba(2, 6, 15, 0.54) 100%
+  );
+  pointer-events: none;
+}
+
+[data-theme="tax"] .theme-backdrop .tb-a,
+[data-theme="tax"] .theme-backdrop .tb-b,
+[data-theme="tax"] .theme-backdrop .tb-c,
+[data-theme="tax"] .theme-backdrop .tb-d {
+  display: none;
+}
+
+[data-theme="tax"] .pres-top {
+  background: transparent;
+  backdrop-filter: none;
+  color: #f6f4ee;
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+[data-theme="tax"] .pres-brand {
+  font-family: var(--font-ghost-display), var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: linear-gradient(180deg, #fffdf5 0%, #f5d37a 55%, #c9942c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(2, 6, 16, 0.95)) drop-shadow(0 0 14px rgba(230, 184, 76, 0.34));
+}
+
+[data-theme="tax"] .pbtn {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(230, 184, 76, 0.56);
+  border-top: 1.5px solid rgba(254, 240, 138, 0.85);
+  border-bottom: 1.5px solid rgba(56, 189, 248, 0.3);
+  border-radius: 4px;
+  background:
+    linear-gradient(125deg, rgba(255, 251, 235, 0.1) 0%, transparent 40%, rgba(230, 184, 76, 0.08) 100%),
+    linear-gradient(180deg, rgba(16, 40, 84, 0.9), rgba(5, 14, 32, 0.96));
+  backdrop-filter: blur(14px);
+  color: #f6f4ee;
+  box-shadow:
+    0 8px 20px rgba(1, 5, 14, 0.65),
+    inset 0 1px 0 rgba(255, 251, 235, 0.24),
+    inset 0 -1px 0 rgba(56, 189, 248, 0.16);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.24s ease, background 0.24s ease;
+}
+
+[data-theme="tax"] .pbtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background:
+    linear-gradient(125deg, rgba(254, 240, 138, 0.18) 0%, transparent 45%, rgba(56, 189, 248, 0.12) 100%),
+    linear-gradient(180deg, rgba(24, 58, 114, 0.92), rgba(8, 22, 48, 0.96));
+  border-color: #f5d37a;
+  box-shadow:
+    0 10px 26px rgba(1, 5, 14, 0.72),
+    0 0 20px rgba(230, 184, 76, 0.32),
+    0 0 28px rgba(56, 189, 248, 0.18),
+    inset 0 1px 0 rgba(255, 251, 235, 0.38);
+}
+
+[data-theme="tax"] .pbtn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 3px 10px rgba(1, 5, 14, 0.65), 0 0 12px rgba(230, 184, 76, 0.24);
+}
+
+[data-theme="tax"] .pbtn.on {
+  background: linear-gradient(145deg, #fffbeb 0%, #f5d37a 36%, #c9942c 100%);
+  color: #040b18;
+  border-color: #fef3c7;
+  border-bottom-color: #926614;
+  font-weight: 700;
+  box-shadow:
+    0 8px 22px rgba(1, 5, 14, 0.6),
+    0 0 22px rgba(230, 184, 76, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+[data-theme="tax"] .pbtn.on:hover:not(:disabled) {
+  background: linear-gradient(145deg, #ffffff 0%, #fde68a 42%, #e6b84c 100%);
+  border-color: #ffffff;
+}
+
+[data-theme="tax"] .pres-top .pbtn {
+  background:
+    linear-gradient(130deg, rgba(255, 251, 235, 0.1) 0%, transparent 45%),
+    linear-gradient(180deg, rgba(14, 36, 76, 0.86), rgba(5, 14, 30, 0.94));
+  backdrop-filter: blur(14px);
+  color: #f6f4ee;
+  border-color: rgba(230, 184, 76, 0.5);
+  border-top-color: rgba(254, 240, 138, 0.82);
+  box-shadow:
+    0 6px 16px rgba(1, 5, 14, 0.52),
+    inset 0 1px 0 rgba(255, 251, 235, 0.2);
+}
+
+[data-theme="tax"] .pres-top .pbtn:hover:not(:disabled) {
+  background:
+    linear-gradient(130deg, rgba(254, 240, 138, 0.18) 0%, transparent 48%),
+    linear-gradient(180deg, rgba(24, 56, 110, 0.9), rgba(8, 22, 48, 0.95));
+  border-color: #f5d37a;
+}
+
+[data-theme="tax"] .pres-top .pbtn.on {
+  background: linear-gradient(145deg, #fffbeb 0%, #f5d37a 38%, #c9942c 100%);
+  border-color: #fef3c7;
+  color: #040b18;
+  font-weight: 700;
+}
+
+/* Flat 2D Sovereign Treasury Certificate Cards (crisp architectural hairline + banknote guilloché) */
+[data-theme="tax"] .card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(230, 184, 76, 0.5);
+  border-top: 2px solid #e6b84c;
+  border-radius: 4px;
+  background-color: rgba(6, 17, 38, 0.94);
+  background-image:
+    repeating-linear-gradient(
+      60deg,
+      rgba(230, 184, 76, 0.045) 0 1px,
+      transparent 1px 20px
+    ),
+    repeating-linear-gradient(
+      -60deg,
+      rgba(56, 189, 248, 0.032) 0 1px,
+      transparent 1px 20px
+    );
+  backdrop-filter: blur(12px);
+  color: #f6f4ee;
+  box-shadow: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+[data-theme="tax"] .card > :not(.card-emblem) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Flat fluted treasury column vertical double-hairline rails + gold-emerald bottom ledger seal rule */
+[data-theme="tax"] .card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(230, 184, 76, 0.55), rgba(230, 184, 76, 0.14)) left 6px top 10px / 1px calc(100% - 20px) no-repeat,
+    linear-gradient(180deg, rgba(230, 184, 76, 0.22), rgba(56, 189, 248, 0.2)) left 9px top 14px / 1px calc(100% - 28px) no-repeat,
+    linear-gradient(180deg, rgba(230, 184, 76, 0.55), rgba(230, 184, 76, 0.14)) right 6px top 10px / 1px calc(100% - 20px) no-repeat,
+    linear-gradient(90deg, transparent, rgba(230, 184, 76, 0.6) 18%, rgba(52, 211, 153, 0.65) 50%, rgba(230, 184, 76, 0.6) 82%, transparent) bottom 5px center / calc(100% - 28px) 1.5px no-repeat;
+}
+
+[data-theme="tax"] .card::after {
+  content: none;
+}
+
+[data-theme="tax"] .card:hover {
+  border-color: rgba(245, 211, 122, 0.72);
+  border-top-color: #f5d37a;
+}
+
+[data-theme="tax"] .card.open {
+  border-color: #e6b84c;
+  border-top-color: #fef08a;
+  box-shadow: 0 0 0 1px rgba(230, 184, 76, 0.4);
+}
+
+/* Flat recessed nested cards inside a Container (.card.box) */
+[data-theme="tax"] .card.box .card {
+  background-color: rgba(4, 12, 28, 0.92);
+  background-image:
+    repeating-linear-gradient(
+      60deg,
+      rgba(230, 184, 76, 0.03) 0 1px,
+      transparent 1px 18px
+    );
+  box-shadow: none;
+}
+
+[data-theme="tax"] .card.box .card::before {
+  background:
+    linear-gradient(180deg, rgba(230, 184, 76, 0.45), rgba(56, 189, 248, 0.25)) left 5px top 8px / 1.5px calc(100% - 16px) no-repeat,
+    linear-gradient(90deg, rgba(230, 184, 76, 0.35), transparent) bottom 4px left 12px / 44% 1px no-repeat;
+}
+
+[data-theme="tax"] .ch {
+  padding: 16px 20px;
+  min-height: 58px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  color: #f6f4ee;
+  transition: color 0.18s ease;
+}
+
+[data-theme="tax"] .ch:hover {
+  color: #fffbeb;
+}
+
+[data-theme="tax"] .ch svg {
+  color: #e6b84c;
+}
+
+/* Flat Octagonal Fiscal Seal Badge */
+[data-theme="tax"] .ch .n {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(
+    6px 0%,
+    calc(100% - 6px) 0%,
+    100% 6px,
+    100% calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    6px 100%,
+    0% calc(100% - 6px),
+    0% 6px
+  );
+  background: rgba(16, 40, 82, 0.94);
+  color: #f5d37a;
+  font-family: var(--font-code);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1.5px #e6b84c;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+[data-theme="tax"] .card.open .n {
+  background: #e6b84c;
+  color: #040b18;
+  box-shadow: none;
+}
+
+/* Clean flat ledger drawer inside expanded Dropdowns */
+[data-theme="tax"] .cb {
+  margin: 0 18px 18px;
+  padding: 14px 16px;
+  border: 1px solid rgba(230, 184, 76, 0.24);
+  border-radius: 3px;
+  background: rgba(3, 10, 24, 0.72);
+}
+
+[data-theme="tax"] .box {
+  padding: 19px 21px 21px 21px;
+}
+
+/* Flat Architectural Gold Header + Hairline Decree Divider */
+[data-theme="tax"] .bt {
+  position: relative;
+  font-family: var(--font-ghost-display), var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #f5d37a;
+  border-bottom: 0;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+[data-theme="tax"] .bt::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    #e6b84c 0%,
+    rgba(230, 184, 76, 0.55) 38%,
+    rgba(56, 189, 248, 0.4) 76%,
+    transparent 100%
+  );
+}
+
+[data-theme="tax"] .bt::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 7px;
+  height: 7px;
+  background: #f5d37a;
+  transform: rotate(45deg);
+}
+
+[data-theme="tax"] .bt.a-c::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.4) 20%,
+    #e6b84c 50%,
+    rgba(56, 189, 248, 0.4) 80%,
+    transparent 100%
+  );
+}
+
+[data-theme="tax"] .bt.a-c::after {
+  left: 50%;
+  margin-left: -3.5px;
+}
+
+[data-theme="tax"] .bt.a-r::before {
+  background: linear-gradient(
+    270deg,
+    #e6b84c 0%,
+    rgba(230, 184, 76, 0.55) 38%,
+    rgba(56, 189, 248, 0.4) 76%,
+    transparent 100%
+  );
+}
+
+[data-theme="tax"] .bt.a-r::after {
+  left: auto;
+  right: 0;
+}
+
+[data-theme="tax"] .pchart-title {
+  font-family: var(--font-ghost-display), var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  color: #f5d37a;
+  text-shadow: 0 2px 10px rgba(2, 6, 16, 0.85), 0 0 14px rgba(230, 184, 76, 0.26);
+}
+
+[data-theme="tax"] .pchart-readout {
+  background: linear-gradient(160deg, rgba(12, 32, 68, 0.95), rgba(4, 11, 24, 0.98));
+  border: 1px solid rgba(245, 211, 122, 0.56);
+  color: #f6f4ee;
+  box-shadow: 0 10px 24px rgba(1, 5, 14, 0.78), 0 0 16px rgba(230, 184, 76, 0.2);
+}
+
+[data-theme="tax"] .s-l,
+[data-theme="tax"] .s-xl,
+[data-theme="tax"] .s-xxl {
+  color: #f6f4ee;
+  text-wrap: balance;
+  text-shadow:
+    0 2px 16px rgba(2, 6, 16, 0.95),
+    0 0 24px rgba(230, 184, 76, 0.28),
+    0 0 40px rgba(37, 99, 235, 0.24);
+}
+
+[data-theme="tax"] .term {
+  background: linear-gradient(180deg, rgba(230, 184, 76, 0.24), rgba(180, 126, 28, 0.18));
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #fef08a;
+  border-bottom: 2px solid #f5d37a;
+  border-radius: 3px;
+  padding: 0 4px;
+  box-shadow: 0 0 10px rgba(230, 184, 76, 0.16);
+}
+
+[data-theme="tax"] .term.mt {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.26), rgba(6, 95, 70, 0.22));
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #6ee7b7;
+  border-bottom: 2px solid #34d399;
+  border-radius: 3px;
+  padding: 0 4px;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.18);
+}
+
+/* Flat Verified Coretax Sovereign Decree Conclusion Card */
+[data-theme="tax"] .concl {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: rgba(5, 22, 42, 0.94);
+  background-image:
+    repeating-linear-gradient(
+      60deg,
+      rgba(52, 211, 153, 0.045) 0 1px,
+      transparent 1px 20px
+    ),
+    repeating-linear-gradient(
+      -60deg,
+      rgba(230, 184, 76, 0.032) 0 1px,
+      transparent 1px 20px
+    );
+  backdrop-filter: blur(12px);
+  color: #f6f4ee;
+  border: 1px solid rgba(52, 211, 153, 0.52);
+  border-top: 2px solid #34d399;
+  padding: 19px 21px 21px 21px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+[data-theme="tax"] .concl > * {
+  position: relative;
+  z-index: 1;
+}
+
+[data-theme="tax"] .concl::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  pointer-events: none;
+  z-index: 2;
+  border: 1px solid rgba(52, 211, 153, 0.22);
+  border-radius: 2px;
+  background:
+    linear-gradient(90deg, #6ee7b7, #f5d37a) top left / 14px 2px no-repeat,
+    linear-gradient(180deg, #6ee7b7, #34d399) top left / 2px 14px no-repeat,
+    linear-gradient(270deg, #f5d37a, #34d399) top right / 14px 2px no-repeat,
+    linear-gradient(180deg, #f5d37a, #34d399) top right / 2px 14px no-repeat,
+    linear-gradient(90deg, #34d399, transparent) bottom left / 14px 2px no-repeat,
+    linear-gradient(0deg, #34d399, transparent) bottom left / 2px 14px no-repeat,
+    linear-gradient(270deg, #f5d37a, transparent) bottom right / 14px 2px no-repeat,
+    linear-gradient(0deg, #f5d37a, transparent) bottom right / 2px 14px no-repeat;
+}
+
+[data-theme="tax"] .concl::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 2;
+  background: #34d399;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+[data-theme="tax"] .cv .pbtn {
+  padding: 10px 18px;
+}
+
+[data-theme="tax"] .ptbl-wrap {
+  padding: 0 0 6px 0;
+}
+
+/* Flat Sovereign Fiscal Ledger Data Table */
+[data-theme="tax"] .ptbl {
+  border: 1px solid rgba(230, 184, 76, 0.54);
+  border-top: 2px solid #e6b84c;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: none;
+  background: rgba(6, 17, 38, 0.94);
+  backdrop-filter: blur(12px);
+  color: #f6f4ee;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="tax"] .ptbl th {
+  background:
+    linear-gradient(180deg, rgba(26, 62, 122, 0.92), rgba(10, 26, 56, 0.96));
+  color: #fef08a;
+  font-family: var(--font-ghost-display), var(--font-display);
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid #e6b84c;
+  font-weight: 700;
+  padding-top: 13px;
+  padding-bottom: 13px;
+  text-shadow: 0 1px 6px rgba(2, 6, 16, 0.8);
+}
+
+[data-theme="tax"] .ptbl td {
+  border-bottom: 1px solid rgba(230, 184, 76, 0.18);
+  padding-top: 12px;
+  padding-bottom: 12px;
+  transition: background-color 0.18s ease;
+}
+
+[data-theme="tax"] .ptbl tbody tr:nth-child(even) td {
+  background: rgba(56, 189, 248, 0.065);
+}
+
+[data-theme="tax"] .ptbl tbody tr:hover td {
+  background: rgba(230, 184, 76, 0.11);
+}
+
+[data-theme="tax"] .ptbl tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+[data-theme="tax"] .ptbl th + th,
+[data-theme="tax"] .ptbl td + td {
+  border-left: 1px solid rgba(230, 184, 76, 0.2);
+}
+
+[data-theme="tax"] .pres-nav {
+  background: transparent;
+  backdrop-filter: none;
+  color: #f6f4ee;
+  border-top: 0;
+  text-shadow: 0 1px 10px rgba(2, 6, 16, 0.94);
+}
+
+[data-theme="tax"] .prog {
+  height: 8px;
+  border: 1px solid rgba(230, 184, 76, 0.6);
+  border-radius: 999px;
+  background: rgba(3, 9, 22, 0.9);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.72), 0 0 12px rgba(230, 184, 76, 0.14);
+}
+
+[data-theme="tax"] .prog-bar {
+  background: linear-gradient(90deg, #38bdf8 0%, #f5d37a 55%, #34d399 100%);
+  box-shadow: 0 0 14px rgba(245, 211, 122, 0.58);
+}
+
+[data-theme="tax"] .pres-fab {
+  background: linear-gradient(145deg, #fffbeb 0%, #f5d37a 42%, #b9811d 100%);
+  color: #040b18;
+  border: 1.5px solid #fef3c7;
+  box-shadow:
+    0 10px 24px rgba(1, 5, 14, 0.72),
+    0 0 24px rgba(230, 184, 76, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="tax"] .pres-fab:hover {
+  background: linear-gradient(145deg, #ffffff 0%, #fde68a 45%, #e6b84c 100%);
+}
+
+[data-theme="tax"] .ai-bubble,
+[data-theme="tax"] .ai-mini-bubble {
+  border: 1.5px solid rgba(245, 211, 122, 0.72);
+  border-top: 2px solid #fef08a;
+  border-radius: 6px;
+  background:
+    linear-gradient(130deg, rgba(245, 211, 122, 0.08) 0%, transparent 40%),
+    linear-gradient(160deg, rgba(11, 29, 62, 0.97), rgba(3, 9, 22, 0.99));
+  backdrop-filter: blur(18px);
+  color: #f6f4ee;
+  box-shadow:
+    0 24px 56px rgba(1, 5, 14, 0.92),
+    0 0 32px rgba(230, 184, 76, 0.24),
+    0 0 42px rgba(14, 165, 233, 0.16),
+    inset 0 1px 0 rgba(255, 251, 235, 0.24);
+}
+
+[data-theme="tax"] .ai-mini-bubble::after {
+  background: rgba(6, 16, 36, 0.98);
+  border-right: 1.5px solid #e6b84c;
+  border-bottom: 1.5px solid #e6b84c;
+}
+
+[data-theme="tax"] .ai-bh {
+  background: linear-gradient(135deg, rgba(22, 54, 108, 0.85), rgba(8, 22, 48, 0.94));
+  color: #fef08a;
+  border-bottom: 1.5px solid #e6b84c;
+}
+
+[data-theme="tax"] .ai-msg {
+  border: 1px solid rgba(230, 184, 76, 0.34);
+  border-radius: 6px;
+}
+
+[data-theme="tax"] .ai-msg.user {
+  background: rgba(230, 184, 76, 0.2);
+  color: #fefce8;
+  border-color: #e6b84c;
+}
+
+[data-theme="tax"] .ai-msg.ai {
+  background: rgba(11, 29, 61, 0.92);
+  color: #f6f4ee;
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+[data-theme="tax"] .ai-msg.err {
+  background: rgba(127, 29, 29, 0.55);
+  color: #fecaca;
+  border-color: #f87171;
+}
+
+[data-theme="tax"] .pinput,
+[data-theme="tax"] .ptarea,
+[data-theme="tax"] .pselect {
+  border: 1.5px solid rgba(230, 184, 76, 0.5);
+  border-radius: 4px;
+  background: rgba(4, 11, 24, 0.94);
+  color: #f6f4ee;
+}
+
+[data-theme="tax"] .pinput::placeholder,
+[data-theme="tax"] .ptarea::placeholder {
+  color: rgba(203, 213, 225, 0.55);
+}
+
+[data-theme="tax"] .pinput:focus,
+[data-theme="tax"] .pinput:focus-visible,
+[data-theme="tax"] .ptarea:focus,
+[data-theme="tax"] .ptarea:focus-visible,
+[data-theme="tax"] .pselect:focus,
+[data-theme="tax"] .pselect:focus-visible {
+  border-color: #f5d37a;
+  box-shadow: 0 0 0 2px rgba(230, 184, 76, 0.28);
+}
+
+[data-theme="tax"] .ec {
+  border: 1.5px dashed rgba(230, 184, 76, 0.54);
+  border-radius: 6px;
+  background: rgba(8, 22, 46, 0.84);
+  backdrop-filter: blur(10px);
+  color: #f6f4ee;
+}
+
+[data-theme="tax"] .mv,
+[data-theme="tax"] .wb {
+  border: 1.5px solid #e6b84c;
+  border-radius: 4px;
+  background: #081730;
+  color: #f5d37a;
+}
+
+[data-theme="tax"] .rz {
+  border: 1.5px solid #fef3c7;
+  border-radius: 4px;
+  background: #e6b84c;
+  color: #040b18;
+}
+
+[data-theme="tax"] .pres-insp {
+  background: rgba(7, 19, 40, 0.95);
+  backdrop-filter: blur(12px);
+  color: #f6f4ee;
+  border-top: 1.5px solid rgba(230, 184, 76, 0.48);
+}
+
+[data-theme="tax"] .modal-backdrop {
+  background: rgba(2, 6, 15, 0.84);
+  backdrop-filter: blur(5px);
+}
+
+[data-theme="tax"] .modal-card {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(6, 17, 38, 0.98);
+  background-image:
+    repeating-linear-gradient(
+      60deg,
+      rgba(230, 184, 76, 0.04) 0 1px,
+      transparent 1px 22px
+    ),
+    repeating-linear-gradient(
+      -60deg,
+      rgba(56, 189, 248, 0.028) 0 1px,
+      transparent 1px 22px
+    );
+  backdrop-filter: blur(16px);
+  color: #f6f4ee;
+  border: 1px solid rgba(230, 184, 76, 0.65);
+  border-top: 2px solid #e6b84c;
+  border-radius: 4px;
+  box-shadow: 0 18px 42px rgba(1, 5, 14, 0.72);
+}
+
+.fx-tax::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: -24px;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid #f5d37a;
+  border-radius: 999px;
+  box-shadow: 0 0 14px rgba(230, 184, 76, 0.6), inset 0 0 10px rgba(52, 211, 153, 0.34);
+  animation: fxtx 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fxtx {
+  from {
+    transform: scale(0.32);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.34);
+    opacity: 0;
+  }
+}
+
+[data-theme="tax"] .ai-cur {
+  width: 3px;
+  border: 0;
+  background: #e6b84c;
+  box-shadow: 0 0 8px #f5d37a;
+  animation: cura 0.85s ease-in-out infinite;
+}
+
+[data-theme="tax"] .bg-black\/5 {
+  background-color: rgba(230, 184, 76, 0.1);
+}
+
+[data-theme="tax"] .bg-black\/10 {
+  background-color: rgba(230, 184, 76, 0.18);
+}
+
+[data-theme="tax"] .hover\:bg-black\/10:hover {
+  background-color: rgba(230, 184, 76, 0.26);
+}
+
+[data-theme="tax"] .text-emerald-700,
+[data-theme="tax"] .text-emerald-600 {
+  color: #34d399;
+}
+
+[data-theme="tax"] .text-rose-600,
+[data-theme="tax"] .text-rose-700 {
+  color: #fca5a5;
+}
+
+:root[data-theme="tax"] .pres-scroll::-webkit-scrollbar-thumb:active {
+  background: #fef3c7;
+  background-clip: padding-box;
+}
+
+/* ==========================================================================
+   Signature 2D Thematic Card Textures & Graphic Elements (All Themes)
+   Flat, crisp, pure-CSS craft — never obstructs text or dropdown chevrons.
+   ========================================================================== */
+.card {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.card > :not(.card-emblem) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Bespoke Iconic SVG Thematic Emblems inside .card */
+.card-emblem {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.94;
+}
+
+.card-emblem-dd {
+  top: 16px;
+  right: 42px;
+  width: 22px;
+  height: 22px;
+}
+
+.card-emblem-chart {
+  top: 12px;
+  right: 14px;
+  width: 26px;
+  height: 26px;
+}
+
+.card.box > .bt:not(.a-c):not(.a-r) {
+  padding-right: 44px;
+}
+
+.card.pchart-card .pchart-head {
+  padding-right: 38px;
+}
+
+@keyframes cardGhostFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+
+.card-emblem-float {
+  animation: cardGhostFloat 3.4s ease-in-out infinite;
+}
+
+/* 1. Default (Orias Silver-Gold): architectural dot-grid + left drafting rule & gold folio bar + subtle corner facet */
+[data-theme="default"] .card {
+  background-color: #ffffff;
+  background-image: radial-gradient(rgba(79, 122, 153, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+[data-theme="default"] .card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(79, 122, 153, 0.45), rgba(169, 198, 220, 0.12)) left 0 top 0 / 3px 100% no-repeat,
+    linear-gradient(90deg, #d4a72c, #d4a72c) bottom 5px left 12px / 34px 2px no-repeat;
+}
+
+[data-theme="default"] .card::after {
+  width: 10px;
+  height: 10px;
+  z-index: 2;
+}
+
+/* 2. Brutal (Neo-Brutalism): comic halftone dots + hazard caution strip + comic lightning sticker SVG */
+[data-theme="brutal"] .card {
+  background-color: #ffffff;
+  background-image: radial-gradient(rgba(17, 17, 17, 0.085) 1.25px, transparent 1.25px);
+  background-size: 10px 10px;
+  border: 3px solid #111111;
+  border-radius: 10px;
+  box-shadow: 5px 5px 0 #111111;
+}
+
+[data-theme="brutal"] .card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  pointer-events: none;
+  z-index: 2;
+  border-bottom: 2px solid #111111;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffd23f 0 8px,
+    #111111 8px 14px
+  );
+}
+
+[data-theme="brutal"] .card::after {
+  content: none;
+}
+
+[data-theme="brutal"] .card.box {
+  padding-top: 23px;
+}
+
+[data-theme="brutal"] .ch {
+  padding-top: 20px;
+}
+
+[data-theme="brutal"] .card-emblem {
+  top: 15px;
+}
+
+[data-theme="brutal"] .card-emblem-dd {
+  top: 19px;
+}
+
+/* 3. Cyberpunk (Metropolis Neon): real chamfered HUD silhouette + CRT scanlines + telemetry top-left notch */
+[data-theme="cyberpunk"] .card {
+  background-color: rgba(16, 9, 32, 0.91);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(168, 85, 247, 0.055) 0 1px,
+      transparent 1px 4px
+    ),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.045) 1px, transparent 1px),
+    linear-gradient(rgba(168, 85, 247, 0.045) 1px, transparent 1px);
+  background-size: 100% 4px, 24px 24px, 24px 24px;
+  border-radius: 0;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 16px) 0,
+    100% 16px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+  box-shadow: none;
+}
+
+[data-theme="cyberpunk"] .card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(90deg, #ff2a85 0 42px, #fcee0a 42px 58px, transparent 58px) top 0 left 0 / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, rgba(252, 238, 10, 0.6) 0 5px, transparent 5px 9px) bottom 4px left 22px / 54px 2px no-repeat;
+}
+
+[data-theme="cyberpunk"] .card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 17px;
+  height: 17px;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(225deg, #fcee0a 0 52%, transparent 52%);
+}
+
+[data-theme="cyberpunk"] .card.open::after {
+  background: linear-gradient(225deg, #ff2a85 0 52%, transparent 52%);
+}
+
+[data-theme="cyberpunk"] .card-emblem {
+  top: 15px;
+  right: 18px;
+}
+
+[data-theme="cyberpunk"] .card-emblem-dd {
+  top: 16px;
+  right: 44px;
+}
+
+/* 4. MatrixRain (Hacker): authentic retro terminal window bar with 3 phosphor controls + CRT scanlines */
+[data-theme="hacker"] .card {
+  background-color: rgba(4, 15, 8, 0.93);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 255, 102, 0.05) 0 1px,
+      transparent 1px 4px
+    ),
+    linear-gradient(90deg, rgba(0, 255, 102, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(0, 255, 102, 0.04) 1px, transparent 1px);
+  background-size: 100% 4px, 22px 22px, 22px 22px;
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+[data-theme="hacker"] .card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  pointer-events: none;
+  z-index: 2;
+  border-bottom: 1px solid rgba(0, 255, 102, 0.45);
+  background:
+    linear-gradient(#00ff66, #00ff66) left 8px center / 5px 5px no-repeat,
+    linear-gradient(rgba(0, 255, 102, 0.65), rgba(0, 255, 102, 0.65)) left 17px center / 5px 5px no-repeat,
+    linear-gradient(rgba(0, 255, 102, 0.32), rgba(0, 255, 102, 0.32)) left 26px center / 5px 5px no-repeat,
+    repeating-linear-gradient(90deg, rgba(0, 255, 102, 0.25) 0 2px, transparent 2px 6px) right 10px center / 34px 3px no-repeat,
+    rgba(2, 26, 11, 0.96);
+}
+
+[data-theme="hacker"] .card::after {
+  content: none;
+}
+
+[data-theme="hacker"] .card.box {
+  padding-top: 26px;
+}
+
+[data-theme="hacker"] .ch {
+  padding-top: 24px;
+}
+
+[data-theme="hacker"] .card-emblem {
+  top: 20px;
+}
+
+[data-theme="hacker"] .card-emblem-dd {
+  top: 24px;
+}
+
+/* 5. Space (Astronomi): obsidian void + subtle sweeping elliptical orbital arcs + bottom vernier degree ruler */
+[data-theme="astronomi"] .card {
+  background-color: rgba(11, 11, 15, 0.93);
+  background-image:
+    radial-gradient(ellipse 140% 75% at 105% -15%, transparent 62%, rgba(255, 255, 255, 0.08) 62.5% 63.3%, transparent 64%),
+    radial-gradient(ellipse 120% 70% at -10% 115%, transparent 64%, rgba(212, 212, 216, 0.06) 64.5% 65.2%, transparent 66%),
+    radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 34px 34px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+[data-theme="astronomi"] .card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.34) 0 1px, transparent 1px 10px) bottom 4px left 14px / calc(100% - 28px) 4px no-repeat,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.55), transparent) top 4px left 14px / 48px 1px no-repeat;
+}
+
+[data-theme="astronomi"] .card::after {
+  content: none;
+}
+
+/* 6. Ghost: haunted oxblood damask wallpaper + gothic scalloped crimson top fringe & smoky vignette + floating Casper Ghost SVG */
+[data-theme="ghost"] .card {
+  background-color: rgba(19, 7, 10, 0.94);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(220, 38, 38, 0.065) 0 2px,
+      transparent 2px 18px
+    );
+  border-radius: 4px;
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.65);
+}
+
+[data-theme="ghost"] .card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 9px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(circle at 9px 0, rgba(185, 28, 28, 0.42) 0 7px, rgba(220, 38, 38, 0.72) 7px 8.5px, transparent 9px) top left / 18px 9px repeat-x;
+}
+
+[data-theme="ghost"] .card::after {
+  content: none;
+}
+
+[data-theme="ghost"] .card.box {
+  padding-top: 22px;
+}
+
+[data-theme="ghost"] .ch {
+  padding-top: 19px;
+}
+
+[data-theme="ghost"] .card-emblem {
+  top: 13px;
+  right: 13px;
+  width: 30px;
+  height: 30px;
+}
+
+[data-theme="ghost"] .card-emblem-dd {
+  top: 17px;
+  right: 40px;
+  width: 24px;
+  height: 24px;
+}
+
+/* 7. Halloween: midnight violet-black + bottom-left radial cobweb filigree + bottom cemetery iron fence trim */
+[data-theme="halloween"] .card {
+  background-color: rgba(24, 13, 32, 0.94);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(249, 115, 22, 0.04) 0 1px,
+      transparent 1px 22px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(251, 191, 36, 0.03) 0 1px,
+      transparent 1px 22px
+    );
+  border-radius: 5px;
+  box-shadow: none;
+}
+
+[data-theme="halloween"] .card::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    repeating-radial-gradient(circle at 0 100%, transparent 0 12px, rgba(251, 191, 36, 0.16) 12px 13px),
+    repeating-conic-gradient(from 0deg at 0 100%, rgba(249, 115, 22, 0.2) 0deg 1.5deg, transparent 1.5deg 18deg);
+  mask-image: radial-gradient(circle at 0 100%, #000 0 64%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at 0 100%, #000 0 64%, transparent 72%);
+}
+
+[data-theme="halloween"] .card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    repeating-linear-gradient(90deg, rgba(249, 115, 22, 0.45) 0 2px, transparent 2px 12px),
+    linear-gradient(0deg, rgba(249, 115, 22, 0.28), transparent);
+}
+
+/* 8. Aquarium: translucent deep-reef glass + diagonal water caustics + bottom cyan wave-crest ribbon */
+[data-theme="aquarium"] .card {
+  background-color: rgba(6, 30, 56, 0.9);
+  background-image: repeating-linear-gradient(
+    -20deg,
+    rgba(56, 189, 248, 0.055) 0 3px,
+    transparent 3px 18px
+  );
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+[data-theme="aquarium"] .card::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(circle at 12px 10px, rgba(56, 189, 248, 0.34) 0 9px, rgba(125, 211, 252, 0.65) 9px 10.5px, transparent 11px) bottom left / 24px 8px repeat-x;
+}
+
+[data-theme="aquarium"] .card::after {
+  content: none;
+}
+
+/* 9. Detective: manila case-file dossier card + top-left folder index tab & stitched seam + red evidence string */
+[data-theme="detective"] .card {
+  background-color: rgba(38, 23, 16, 0.94);
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 23px,
+      rgba(212, 163, 115, 0.068) 23px 24px
+    );
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+[data-theme="detective"] .card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 11px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(#d4a373, #d4a373) top 0 left 14px / 54px 5px no-repeat,
+    repeating-linear-gradient(90deg, rgba(212, 163, 115, 0.38) 0 6px, transparent 6px 11px) bottom 0 left 0 / 100% 1px no-repeat;
+}
+
+[data-theme="detective"] .card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(45deg, transparent 0 46%, rgba(185, 28, 28, 0.78) 46% 52%, transparent 52%);
+}
+
+/* 10. Summer: sunlit linen postcard + 3-color beach cabana awning stripe ribbon + Beach Umbrella SVG */
+[data-theme="summer"] .card {
+  background-color: rgba(255, 251, 235, 0.96);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(234, 179, 8, 0.055) 0 1px,
+    transparent 1px 12px
+  );
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+[data-theme="summer"] .card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  pointer-events: none;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    90deg,
+    #facc15 0 14px,
+    #fb923c 14px 28px,
+    #38bdf8 28px 42px
+  );
+}
+
+[data-theme="summer"] .card::after {
+  content: none;
+}
+
+[data-theme="summer"] .card.box {
+  padding-top: 22px;
+}
+
+[data-theme="summer"] .ch {
+  padding-top: 19px;
+}
+
+[data-theme="summer"] .card-emblem {
+  top: 14px;
+}
+
+[data-theme="summer"] .card-emblem-dd {
+  top: 18px;
+}
+
+/* 11. Pixel: 8-bit RPG dialogue window + checkerboard dither + 4 pixel corner studs + 8-bit Heart & Coin SVG */
+[data-theme="pixel"] .card {
+  background-color: rgba(11, 24, 61, 0.95);
+  background-image: repeating-conic-gradient(
+    rgba(37, 99, 235, 0.11) 0% 25%,
+    transparent 0% 50%
+  );
+  background-size: 8px 8px;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #1d4ed8;
+}
+
+[data-theme="pixel"] .card::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  pointer-events: none;
+  z-index: 2;
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  background:
+    linear-gradient(#fde047, #fde047) top left / 5px 5px no-repeat,
+    linear-gradient(#fde047, #fde047) top right / 5px 5px no-repeat,
+    linear-gradient(#fde047, #fde047) bottom left / 5px 5px no-repeat,
+    linear-gradient(#fde047, #fde047) bottom right / 5px 5px no-repeat;
+}
+
+[data-theme="pixel"] .card::after {
+  content: none;
+}
+
+/* 12. Dino: Chrome desert micro-stipple + dashed desert ground horizon track + Pixel T-Rex & Cactus SVG */
+[data-theme="dino"] .card {
+  background-color: rgba(248, 249, 250, 0.96);
+  background-image: radial-gradient(rgba(83, 83, 83, 0.14) 1px, transparent 1px);
+  background-size: 10px 10px;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #a1a1aa;
+}
+
+[data-theme="dino"] .card::before {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 8px;
+  right: 8px;
+  height: 5px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    repeating-linear-gradient(90deg, #535353 0 10px, transparent 10px 16px) bottom 0 left 0 / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 22px, #71717a 22px 26px, transparent 26px 54px) top 0 left 6px / 100% 2px no-repeat;
+}
+
+[data-theme="dino"] .card::after {
+  content: none;
+}
+
+/* 13. Zodiac: concentric astrolabe arcs + golden planetary horizon & constellation beads + Astrolabe Moon SVG */
+[data-theme="zodiac"] .card {
+  background-color: rgba(10, 16, 44, 0.93);
+  background-image: repeating-radial-gradient(
+    circle at 100% 0%,
+    transparent 0 22px,
+    rgba(245, 200, 76, 0.055) 22px 23px
+  );
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+[data-theme="zodiac"] .card::before {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 14px;
+  right: 14px;
+  height: 5px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(90deg, transparent, rgba(245, 200, 76, 0.55) 20%, rgba(129, 140, 248, 0.5) 50%, rgba(245, 200, 76, 0.55) 80%, transparent) center / 100% 1px no-repeat,
+    radial-gradient(circle, #fde047 0 2px, transparent 2.5px) left 20% center / 5px 5px no-repeat,
+    radial-gradient(circle, #a5b4fc 0 2px, transparent 2.5px) center / 5px 5px no-repeat,
+    radial-gradient(circle, #fde047 0 2px, transparent 2.5px) right 20% center / 5px 5px no-repeat;
+}
+
+[data-theme="zodiac"] .card::after {
+  content: none;
+}
+
+/* 14. Tarot: velvet diamond brocade weave + Major Arcana arched inner cartouche frame + All-Seeing Mystic Eye SVG */
+[data-theme="tarot"] .card {
+  background-color: rgba(22, 11, 33, 0.94);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(201, 152, 70, 0.05) 0 1px,
+      transparent 1px 18px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(201, 152, 70, 0.05) 0 1px,
+      transparent 1px 18px
+    );
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+[data-theme="tarot"] .card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  z-index: 2;
+  border: 1px solid rgba(201, 152, 70, 0.42);
+  border-radius: 18px 18px 3px 3px;
+  background:
+    linear-gradient(90deg, transparent, #e3b96c, transparent) top 0 center / 42% 1.5px no-repeat;
+}
+
+[data-theme="tarot"] .card::after {
+  content: none;
+}
+
+/* 15. Joker: harlequin argyle diamond texture + alternating hot-pink harlequin top ribbon + Jester Crown SVG */
+[data-theme="joker"] .card {
+  background-color: rgba(28, 7, 20, 0.94);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 31, 142, 0.055) 0 10px,
+      transparent 10px 20px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 102, 178, 0.04) 0 10px,
+      transparent 10px 20px
+    );
+  border-radius: 7px;
+  box-shadow: none;
+}
+
+[data-theme="joker"] .card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  pointer-events: none;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    90deg,
+    #ff1f8e 0 10px,
+    #2b091d 10px 16px,
+    #ff85c0 16px 26px,
+    #2b091d 26px 32px
+  );
+}
+
+[data-theme="joker"] .card::after {
+  content: none;
+}
+
+[data-theme="joker"] .card.box {
+  padding-top: 22px;
+}
+
+[data-theme="joker"] .ch {
+  padding-top: 19px;
+}
+
+[data-theme="joker"] .card-emblem {
+  top: 14px;
+}
+
+[data-theme="joker"] .card-emblem-dd {
+  top: 18px;
+}
+
+/* 16. Ai: precision tensor dot-grid + quad-AI spectrum top rail + 4-Node Neural Orbital Core SVG */
+[data-theme="ai"] .card {
+  background-color: rgba(255, 255, 255, 0.97);
+  background-image: radial-gradient(rgba(66, 133, 244, 0.13) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border-top: 0;
+  border-radius: 7px;
+  box-shadow: none;
+}
+
+[data-theme="ai"] .card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(90deg, #4285f4 0%, #d97757 35%, #10a37f 70%, #4d6bfe 100%);
+}
+
+[data-theme="ai"] .card::after {
+  content: none;
+}
+
 @supports not selector(::-webkit-scrollbar) {
   .pres-scroll,
   .pres-insp,
@@ -9150,11 +10306,13 @@
   .blk,
   .pbtn,
   .term,
-  .prog-bar {
+  .prog-bar,
+  [data-theme="tax"] .card {
     transition: none !important;
   }
   .fx,
-  .ai-cur {
+  .ai-cur,
+  .card-emblem-float {
     animation: none !important;
   }
 }

@@ -5,7 +5,7 @@ import {
   buildSlideAiContext,
   stripMarkup,
   uid,
-} from '@/lib/page/page-presentation';
+} from '@/lib/page/presentation';
 import type {
   ChatMessage,
   Deck,
@@ -16,7 +16,7 @@ import {
   explainWithByokClient,
   orderByokKeysForRequest,
   type ByokKeyEntry,
-} from '@/lib/ai/ai-providers';
+} from '@/lib/ai/providers';
 
 export function useOriasAi({
   deck,
