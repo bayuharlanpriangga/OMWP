@@ -9,10 +9,10 @@ import {
   getSlideTitle,
   uid,
   updateBlockInSlide,
-} from '@/lib/page/presentation';
+} from '@/lib/presentation/presentation';
 import { duplicateSlide } from '@/lib/page/edit/duplicate';
-import { buildStandaloneHtml, sanitizeExportFilename } from '@/lib/export/html';
-import { buildDeckJsonExport } from '@/lib/export/json';
+import { buildStandaloneHtml, sanitizeExportFilename } from '@/lib/export/types/html';
+import { buildDeckJsonExport } from '@/lib/export/types/json';
 import { importDeckFromHtml } from '@/lib/import/types/html';
 import { importDeckFromJson } from '@/lib/import/types/json';
 import { orderByokKeysForRequest, type ByokKeyEntry } from '@/lib/ai/providers';

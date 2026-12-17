@@ -1,5 +1,5 @@
-import { getDeckDisplayTitle } from '../presentation/page-content';
-import type { Deck } from '../deck-types';
+import { getDeckDisplayTitle } from '../../presentation/page-content';
+import type { Deck } from '../../deck-types';
 import { sanitizeExportFilename } from './html';
 
 export interface JsonExportPayload {

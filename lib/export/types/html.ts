@@ -1,6 +1,6 @@
-import type { Deck, ThemeId } from '../deck-types';
-import { THEME_META } from '../theme/data';
-import { getDeckDisplayTitle } from '../presentation/page-content';
+import type { Deck, ThemeId } from '../../deck-types';
+import { THEME_META } from '../../theme/data';
+import { getDeckDisplayTitle } from '../../presentation/page-content';
 export function slugifyTitle(title: string): string {
   return (
     (title || 'presentasi')

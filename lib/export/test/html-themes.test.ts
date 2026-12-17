@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadAndNormalizeDeck } from '../../presentation/migration';
 import { createDefaultDeck } from '../../presentation/page-content';
-import { buildStandaloneHtml } from '../html';
+import { buildStandaloneHtml } from '../types/html';
 
 test('cyberpunk theme normalizes cleanly and exports purple self-contained animated cityscape styles', () => {
   const deck = createDefaultDeck();

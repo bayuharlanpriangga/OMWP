@@ -5,7 +5,7 @@ import {
   buildSlideAiContext,
   stripMarkup,
   uid,
-} from '@/lib/page/presentation';
+} from '@/lib/presentation/presentation';
 import type {
   ChatMessage,
   Deck,

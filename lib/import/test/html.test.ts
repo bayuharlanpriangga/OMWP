@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createDefaultDeck } from '../../presentation/page-content';
-import { buildStandaloneHtml } from '../../export/html';
+import { buildStandaloneHtml } from '../../export/types/html';
 import { createBlock } from '../../page/edit/edit';
 import { importDeckFromHtml } from '../types/html';
 

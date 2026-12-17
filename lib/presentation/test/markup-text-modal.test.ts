@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createBlock } from '../../page/edit/edit';
-import { updateBlockInSlide } from '../../page/presentation';
+import { updateBlockInSlide } from '../presentation';
 import { scanModalTitles, syncSlideModals } from '../markup-text-modal';
 
 test('scanModalTitles collects unique modal triggers across text, title, box, dropdown, and table blocks', () => {

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createDefaultDeck } from '../../presentation/page-content';
-import { buildDeckJson, buildDeckJsonExport } from '../../export/json';
+import { buildDeckJson, buildDeckJsonExport } from '../../export/types/json';
 import { createBlock } from '../../page/edit/edit';
 import { importDeckFromJson } from '../types/json';
 

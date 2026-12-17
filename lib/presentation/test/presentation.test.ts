@@ -1,79 +1,121 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  computeReflowPositions,
-  computeVisualOrder,
-  measureBlockExpandedMetrics,
-} from '../../page/present/present';
+  addBlockToSlide,
+  buildSlideAiContext,
+  deleteBlockInSlide,
+  moveBlockInParent,
+} from '../presentation';
+import { createBlock } from '../../page/edit/edit';
+import { migrateLegacyDeck } from '../migration';
+import { createDefaultDeck } from '../page-content';
 
-test('computeReflowPositions pushes down horizontally overlapping blocks below an expanded block', () => {
-  const offsets = computeReflowPositions([
-    { id: 'leftTop', x: 0, y: 100, w: 6, collapsedHeight: 60, extraExpandedHeight: 90 },
-    { id: 'leftBottom', x: 0, y: 180, w: 6, collapsedHeight: 60, extraExpandedHeight: 0 },
-    { id: 'rightColumn', x: 50, y: 180, w: 6, collapsedHeight: 60, extraExpandedHeight: 0 },
-  ]);
+test('block tree CRUD operations add, update, move, and delete cleanly', () => {
+  const b1 = createBlock('text');
+  const b2 = createBlock('dd');
+  let slide = { id: 's1', name: 'Slide 1', blocks: [b1] };
 
-  assert.equal(offsets.leftTop, 100);
-  assert.equal(offsets.leftBottom, 270);
-  assert.equal(offsets.rightColumn, 180);
+  slide = addBlockToSlide(slide, b2);
+  assert.equal(slide.blocks.length, 2);
+
+  slide = moveBlockInParent(slide, b2.id, -1);
+  assert.equal(slide.blocks[0].id, b2.id);
+
+  slide = deleteBlockInSlide(slide, b1.id);
+  assert.equal(slide.blocks.length, 1);
+  assert.equal(slide.blocks[0].id, b2.id);
 });
 
-test('computeReflowPositions prevents vertical overlap when upper blocks grow taller on narrower screens', () => {
-  const offsets = computeReflowPositions([
-    { id: 'header', x: 0, y: 0, w: 12, collapsedHeight: 140, extraExpandedHeight: 0 },
-    { id: 'colLeft', x: 0, y: 90, w: 6, collapsedHeight: 160, extraExpandedHeight: 0 },
-    { id: 'colRight', x: 50, y: 90, w: 6, collapsedHeight: 80, extraExpandedHeight: 0 },
-    { id: 'leftFooter', x: 0, y: 200, w: 6, collapsedHeight: 60, extraExpandedHeight: 0 },
-  ]);
-
-  // Header grew to 140px -> both columns shift cleanly below header + 14px gap
-  assert.equal(offsets.header, 0);
-  assert.equal(offsets.colLeft, 154);
-  assert.equal(offsets.colRight, 154);
-  // Left footer cascades cleanly below colLeft (154 + 160 + 14 = 328)
-  assert.equal(offsets.leftFooter, 328);
-});
-
-test('measureBlockExpandedMetrics measures net container growth for side-by-side expanded dropdowns without double-counting', () => {
-  const ddLeft = { style: { display: '' }, openHeight: 120 };
-  const ddRight = { style: { display: '' }, openHeight: 150 };
-  const containerEl = {
-    get offsetHeight() {
-      const leftH = ddLeft.style.display === 'none' ? 0 : ddLeft.openHeight;
-      const rightH = ddRight.style.display === 'none' ? 0 : ddRight.openHeight;
-      // Side-by-side grid row grows only by max(leftH, rightH), not leftH + rightH
-      return 180 + Math.max(leftH, rightH);
+test('buildSlideAiContext captures migrated slide summary', () => {
+  const deck = migrateLegacyDeck(
+    {
+      title: 'Presentasi Uji',
+      slides: [
+        {
+          title: 'Slide Konten',
+          points: [{ text: 'Poin Utama', detail: 'Penjelasan utama' }],
+        },
+      ],
     },
-    querySelectorAll() {
-      return [ddLeft, ddRight] as unknown as NodeListOf<Element>;
-    },
-  };
+    true
+  );
 
-  const metrics = measureBlockExpandedMetrics(containerEl);
-  assert.equal(metrics.collapsedHeight, 180);
-  assert.equal(metrics.extraExpandedHeight, 150);
-  assert.equal(ddLeft.style.display, '');
-  assert.equal(ddRight.style.display, '');
-
-  const offsets = computeReflowPositions([
-    { id: 'box3', x: 0, y: 0, w: 12, ...metrics },
-    { id: 'box4', x: 0, y: 194, w: 12, collapsedHeight: 180, extraExpandedHeight: 0 },
-  ]);
-  assert.equal(offsets.box3, 0);
-  // Box4 stays exactly 14px below expanded box3 (330 + 14 = 344), NOT 330 + 120 + 14
-  assert.equal(offsets.box4, 344);
+  const ctx = buildSlideAiContext(deck, deck.slides[1]);
+  assert.equal(ctx.slideTitle, 'Slide Konten');
+  assert.ok(ctx.pointsText.includes('Poin Utama'));
 });
 
-test('computeVisualOrder orders blocks top-to-bottom then left-to-right for mobile stacking', () => {
-  const order = computeVisualOrder([
-    { id: 'bottom', x: 0, y: 320 },
-    { id: 'topRight', x: 60, y: 16 },
-    { id: 'topLeft', x: 0, y: 8 },
-    { id: 'mid', x: 10, y: 150 },
-  ]);
+test('buildSlideAiContext derives slide title automatically and captures full slide, modal, deck overview, and implicit term context', () => {
+  const deck = createDefaultDeck();
+  deck.title = 'Transformasi Infrastruktur Cloud';
+  deck.slides[0].name = 'Slide 1';
+  deck.slides[0].blocks.push({
+    id: 't1',
+    t: 'text',
+    w: 12,
+    text: 'Arsitektur Pemulihan Bencana',
+    size: 'xl',
+    align: 'l',
+    b: true,
+  });
+  deck.slides[0].blocks.push({
+    id: 'b1',
+    t: 'box',
+    w: 6,
+    title: 'Target Layanan Kritis',
+    children: [
+      {
+        id: 'dd1',
+        t: 'dd',
+        w: 12,
+        text: 'Strategi [[Failover]] Aktif-Pasif',
+        detail: 'Pemulihan node database harus selesai di bawah target [[RTO]] 15 menit tanpa kehilangan transaksi.',
+      },
+    ],
+  });
+  deck.slides[0].modals = [
+    {
+      id: 'm1',
+      title: 'Checklist Verifikasi',
+      children: [
+        {
+          id: 'mt1',
+          t: 'text',
+          w: 12,
+          text: 'Simulasi replikasi lintas zona dilakukan tiap kuartal.',
+          size: 'm',
+          align: 'l',
+        },
+      ],
+    },
+  ];
+  deck.slides.push({
+    id: 's2',
+    name: '',
+    vc: false,
+    blocks: [
+      {
+        id: 't2',
+        t: 'text',
+        w: 12,
+        text: 'Estimasi Biaya & Jadwal Migrasi Q3',
+        size: 'l',
+        align: 'l',
+        b: true,
+      },
+    ],
+    modals: [],
+  });
 
-  assert.equal(order.topLeft, 0);
-  assert.equal(order.topRight, 1);
-  assert.equal(order.mid, 2);
-  assert.equal(order.bottom, 3);
+  const ctx = buildSlideAiContext(deck, deck.slides[0], 'RTO');
+  assert.equal(ctx.slideTitle, 'Arsitektur Pemulihan Bencana');
+  assert.equal(ctx.slideNumber, 1);
+  assert.equal(ctx.totalSlides, 2);
+  assert.ok(ctx.slideContentOutline?.includes('Target Layanan Kritis'));
+  assert.ok(ctx.slideContentOutline?.includes('Pemulihan node database'));
+  assert.ok(ctx.slideContentOutline?.includes('Checklist Verifikasi'));
+  assert.ok(ctx.deckOverview?.includes('Estimasi Biaya & Jadwal Migrasi Q3'));
+  assert.equal(ctx.clickedTerm, 'RTO');
+  assert.ok(ctx.surroundingContext?.includes('Target Layanan Kritis'));
+  assert.ok(ctx.surroundingContext?.includes('RTO 15 menit'));
 });

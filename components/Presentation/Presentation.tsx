@@ -7,7 +7,7 @@ import {
   clamp,
   getSlideHeaderTitle,
   syncSlideModals,
-} from '@/lib/page/presentation';
+} from '@/lib/presentation/presentation';
 import {
   computeReflowPositions,
   computeVisualOrder,

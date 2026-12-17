@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Plus } from 'lucide-react';
-import { getSlideTitle } from '@/lib/page/presentation';
+import { getSlideTitle } from '@/lib/presentation/presentation';
 import type { Slide } from '@/lib/deck-types';
 
 interface LayoutSlideStripProps {

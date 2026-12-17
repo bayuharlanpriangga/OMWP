@@ -5,11 +5,11 @@ import {
   migrateLegacyDeck,
 } from '../../presentation/migration';
 import { createDefaultDeck } from '../../presentation/page-content';
-import { buildSlideAiContext } from '../../page/presentation';
+import { buildSlideAiContext } from '../../presentation/presentation';
 import { createBlock } from '../../page/edit/edit';
 import { createChartBlock } from '../../page/edit/chart';
 import { importDeckFromHtml } from '../../import/types/html';
-import { buildStandaloneHtml } from '../html';
+import { buildStandaloneHtml } from '../types/html';
 
 test('buildStandaloneHtml embeds deck JSON and BYOK keys safely', () => {
   const deck = migrateLegacyDeck(

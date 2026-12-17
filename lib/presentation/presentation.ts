@@ -5,17 +5,17 @@ import type {
   Slide,
   SlideAiContext,
 } from '../deck-types';
-import { formatChartEditorTitle } from '../presentation/chart';
-import { stripMarkup } from '../presentation/clear-markup-text';
-import { syncSlideModals } from '../presentation/markup-text-modal';
-import { loadAndNormalizeDeck } from '../presentation/migration';
+import { formatChartEditorTitle } from './chart';
+import { stripMarkup } from './clear-markup-text';
+import { syncSlideModals } from './markup-text-modal';
+import { loadAndNormalizeDeck } from './migration';
 import {
   createDefaultDeck,
   getDeckDisplayTitle,
   getSlideHeaderTitle,
   getSlideTitle,
-} from '../presentation/page-content';
-import { clamp, flattenBlocks, uid } from '../presentation/utils';
+} from './page-content';
+import { clamp, flattenBlocks, uid } from './utils';
 
 export {
   clamp,
