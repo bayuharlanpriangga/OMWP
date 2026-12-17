@@ -50,7 +50,7 @@ import { ChartBlockEditor } from './Chart/Chart';
 import { PageEditChartModal } from './Chart/Modal';
 import { TableBlockEditor } from './Table/Table';
 import { PageContentEditorGuide } from './Guides';
-import { MarkupText } from './MarkupText';
+import { MarkupText } from './Markup/Text';
 
 interface PageContentEditorProps {
   deck: Deck;

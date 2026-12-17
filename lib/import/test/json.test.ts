@@ -24,7 +24,7 @@ test('buildDeckJsonExport and importDeckFromJson round-trip deck content, theme,
   deck.slides[0].blocks.push(dd, box);
 
   const exported = buildDeckJsonExport(deck);
-  assert.equal(exported.filename, 'arsitektur-ai-nexus.json');
+  assert.equal(exported.filename, 'Arsitektur AI Nexus.json');
   assert.equal(exported.mimeType, 'application/json');
   assert.equal(exported.content, buildDeckJson(deck));
 

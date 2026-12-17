@@ -3,7 +3,7 @@
 import React from 'react';
 import { resolveTableColumnWidths } from '@/lib/presentation/table-view';
 import type { TableBlock } from '@/lib/deck-types';
-import { MarkupText } from '../MarkupText';
+import { MarkupText } from '../Markup/Text';
 
 interface TableViewProps {
   block: TableBlock;

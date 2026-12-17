@@ -9,8 +9,8 @@ import {
   type ByokKeyEntry,
 } from '@/lib/ai/providers';
 import type { PresenterPrefs } from '@/lib/deck-types';
-import { ProviderIcon } from './ProviderBadge';
-import { ProviderModelModal } from './ProviderModelModal';
+import { ProviderIcon } from './Badge';
+import { ProviderModelModal } from './ModelModal';
 
 interface ProviderModalProps {
   open: boolean;

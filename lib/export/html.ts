@@ -10,6 +10,14 @@ export function slugifyTitle(title: string): string {
   );
 }
 
+export function sanitizeExportFilename(title: string): string {
+  const cleaned = (title || '')
+    .replace(/[<>:"/\\|?*\u0000-\u001F]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/^[.\s]+|[.\s]+$/g, '');
+  return cleaned || 'Presentasi';
+}
+
 export interface ExportedByokKey {
   provider: string;
   key: string;

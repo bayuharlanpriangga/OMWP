@@ -7,7 +7,7 @@ import {
 } from '@/lib/page/edit/chart';
 import type { ChartBlock, ThemeId } from '@/lib/deck-types';
 import { ThemeCardEmblem } from '@/components/Theme/CardEmblem';
-import { MarkupText } from '../MarkupText';
+import { MarkupText } from '../Markup/Text';
 import { PageEditChartTypesBatang } from './Types/Batang';
 import { PageEditChartTypesGaris } from './Types/Garis';
 import { PageEditChartTypesKolom } from './Types/Kolom';

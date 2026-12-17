@@ -19,7 +19,7 @@ import {
   type ByokKeyEntry,
 } from '@/lib/ai/providers';
 import { uid } from '@/lib/presentation/utils';
-import { ProviderIcon } from './ProviderBadge';
+import { ProviderIcon } from './Provider/Badge';
 
 interface ApiKeysModalProps {
   open: boolean;

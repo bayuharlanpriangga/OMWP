@@ -11,7 +11,7 @@ import {
   updateBlockInSlide,
 } from '@/lib/page/presentation';
 import { duplicateSlide } from '@/lib/page/edit/duplicate';
-import { buildStandaloneHtml, slugifyTitle } from '@/lib/export/html';
+import { buildStandaloneHtml, sanitizeExportFilename } from '@/lib/export/html';
 import { buildDeckJsonExport } from '@/lib/export/json';
 import { importDeckFromHtml } from '@/lib/import/types/html';
 import { importDeckFromJson } from '@/lib/import/types/json';
@@ -166,7 +166,7 @@ export function useDeckActions({
         )
       : undefined;
     triggerFileDownload(
-      `${slugifyTitle(getDeckDisplayTitle(deck))}.html`,
+      `${sanitizeExportFilename(getDeckDisplayTitle(deck))}.html`,
       buildStandaloneHtml(deck, exportedKeys),
       'text/html'
     );

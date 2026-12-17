@@ -1,6 +1,6 @@
 import { getDeckDisplayTitle } from '../presentation/page-content';
 import type { Deck } from '../deck-types';
-import { slugifyTitle } from './html';
+import { sanitizeExportFilename } from './html';
 
 export interface JsonExportPayload {
   filename: string;
@@ -20,7 +20,7 @@ export function buildDeckJson(deck: Deck): string {
  */
 export function buildDeckJsonExport(deck: Deck): JsonExportPayload {
   return {
-    filename: `${slugifyTitle(getDeckDisplayTitle(deck))}.json`,
+    filename: `${sanitizeExportFilename(getDeckDisplayTitle(deck))}.json`,
     content: buildDeckJson(deck),
     mimeType: 'application/json',
   };

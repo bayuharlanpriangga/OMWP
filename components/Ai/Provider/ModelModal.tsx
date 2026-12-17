@@ -9,7 +9,7 @@ import {
   type AiProviderId,
   type ProviderModelCheckResult,
 } from '@/lib/ai/providers';
-import { ProviderIcon } from './ProviderBadge';
+import { ProviderIcon } from './Badge';
 
 interface ProviderModelModalProps {
   open: boolean;
