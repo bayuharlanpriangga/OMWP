@@ -2274,6 +2274,34 @@
   overflow: auto;
 }
 
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--ln) 48%, transparent);
+}
+
+.modal-head .modal-head-title,
+:root[data-theme] .modal-head .modal-head-title {
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 20px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.modal-head .modal-head-title::before,
+.modal-head .modal-head-title::after,
+:root[data-theme] .modal-head .modal-head-title::before,
+:root[data-theme] .modal-head .modal-head-title::after {
+  display: none;
+}
+
 /* Click Burst FX */
 .fx {
   position: fixed;

@@ -206,15 +206,13 @@ export function MarkupTextModal({
             exit={{ opacity: 0, scale: 0.92, y: 8 }}
             transition={{ type: 'spring', stiffness: 380, damping: 28 }}
           >
-            <div className="flex items-start gap-3 mb-3">
+            <div className="modal-head">
               {modal.title && (
-                <h2 className="text-xl font-bold m-0 flex-1 break-words">
-                  {modal.title}
-                </h2>
+                <h2 className="bt modal-head-title">{modal.title}</h2>
               )}
               <button
                 type="button"
-                className="pbtn sm ml-auto"
+                className="pbtn sm ml-auto shrink-0"
                 onClick={onClose}
                 aria-label="Tutup modal"
               >
