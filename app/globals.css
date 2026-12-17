@@ -1590,6 +1590,7 @@
 
 .lay .blk.sel {
   outline: 3px solid var(--acc);
+  z-index: 6;
 }
 
 .lay .ch,

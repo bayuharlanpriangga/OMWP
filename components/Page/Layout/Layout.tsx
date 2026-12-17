@@ -10,7 +10,10 @@ import {
   type AlignmentGuideLine,
   type RectPx,
 } from '@/lib/page/layout/layout';
-import { computeVisualOrder } from '@/lib/page/present/present';
+import {
+  computeReflowPositions,
+  computeVisualOrder,
+} from '@/lib/page/present/present';
 import type { Block, Slide, ThemeId } from '@/lib/deck-types';
 import { SlideBlockContent } from '../../Presentation/Presentation';
 
@@ -220,6 +223,16 @@ export function PageLayoutEditor({
     [isFree, slide.blocks]
   );
 
+  const onUpdateLayoutRef = React.useRef(onUpdateBlocksLayout);
+  React.useEffect(() => {
+    onUpdateLayoutRef.current = onUpdateBlocksLayout;
+  }, [onUpdateBlocksLayout]);
+
+  const onSelectBlockRef = React.useRef(onSelectBlock);
+  React.useEffect(() => {
+    onSelectBlockRef.current = onSelectBlock;
+  }, [onSelectBlock]);
+
   const applyLayoutGeometry = React.useCallback(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -241,26 +254,62 @@ export function PageLayoutEditor({
       return;
     }
 
+    const isActivelyDragging = Boolean(dragStateRef.current?.activated);
+    const resolvedTops =
+      !isActivelyDragging && root.offsetWidth > 0
+        ? computeReflowPositions(
+            slide.blocks
+              .map((b) => {
+                const el = children.find((c) => c.dataset.id === b.id);
+                if (!el || b.y == null) return null;
+                return {
+                  id: b.id,
+                  x: b.x ?? 0,
+                  y: b.y,
+                  w: b.w,
+                  collapsedHeight: el.offsetHeight,
+                  extraExpandedHeight: 0,
+                };
+              })
+              .filter((x): x is NonNullable<typeof x> => x !== null)
+          )
+        : null;
+
     let bottom = 0;
-    for (const b of slide.blocks) {
-      const el = children.find((c) => c.dataset.id === b.id);
-      if (!el) continue;
-      const top = Math.max(0, b.y ?? 0);
-      el.style.top = `${top}px`;
-      bottom = Math.max(bottom, top + el.offsetHeight);
+    let didResolveOverlap = false;
+    const nextBlocks = resolvedTops
+      ? slide.blocks.map((b) => {
+          const el = children.find((c) => c.dataset.id === b.id);
+          const storedY = Math.max(0, Math.round(b.y ?? 0));
+          const resolvedY = resolvedTops[b.id] ?? storedY;
+          if (el) {
+            el.style.top = `${resolvedY}px`;
+            bottom = Math.max(bottom, resolvedY + el.offsetHeight);
+          }
+          if (b.y != null && resolvedY !== storedY) {
+            didResolveOverlap = true;
+            return { ...b, y: resolvedY };
+          }
+          return b;
+        })
+      : null;
+
+    if (!nextBlocks) {
+      for (const b of slide.blocks) {
+        const el = children.find((c) => c.dataset.id === b.id);
+        if (!el) continue;
+        const top = Math.max(0, b.y ?? 0);
+        el.style.top = `${top}px`;
+        bottom = Math.max(bottom, top + el.offsetHeight);
+      }
     }
+
     root.style.height = `${bottom + 80}px`;
+
+    if (didResolveOverlap && nextBlocks) {
+      onUpdateLayoutRef.current(nextBlocks);
+    }
   }, [slide.blocks, isFree]);
-
-  const onUpdateLayoutRef = React.useRef(onUpdateBlocksLayout);
-  React.useEffect(() => {
-    onUpdateLayoutRef.current = onUpdateBlocksLayout;
-  }, [onUpdateBlocksLayout]);
-
-  const onSelectBlockRef = React.useRef(onSelectBlock);
-  React.useEffect(() => {
-    onSelectBlockRef.current = onSelectBlock;
-  }, [onSelectBlock]);
 
   const applyLayoutGeometryRef = React.useRef(applyLayoutGeometry);
   React.useEffect(() => {

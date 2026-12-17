@@ -5,6 +5,7 @@ import {
   computeNudgePosition,
   type RectPx,
 } from '../layout';
+import { computeReflowPositions } from '../../present/present';
 
 test('computeAlignmentGuides snaps horizontally and produces top+bottom row guides for side-by-side equal-height blocks', () => {
   const neighbor: RectPx = {
@@ -188,5 +189,85 @@ test('computeNudgePosition never drifts vertically on left/right and always move
   });
   assert.equal(down.x, 0);
   assert.equal(down.y, 230);
+});
+
+test('computeNudgePosition stops at neighbor boundary instead of overlapping horizontally or vertically', () => {
+  const leftBox: RectPx = { id: 'subjek', left: 0, top: 60, width: 480, height: 200 };
+  const rightBox: RectPx = { id: 'objek', left: 480, top: 60, width: 480, height: 100 };
+
+  // Right block at x=50% nudged left must not enter leftBox (0..480) and must keep y=60
+  const nudgedLeft = computeNudgePosition({
+    id: 'objek',
+    x: 50,
+    y: 60,
+    w: 6,
+    dir: 'l',
+    rootWidth: 960,
+    activeWidth: 480,
+    activeHeight: 100,
+    otherRects: [leftBox],
+  });
+  assert.equal(nudgedLeft.x, 50);
+  assert.equal(nudgedLeft.y, 60);
+
+  // Left block at x=0% nudged right must not enter rightBox (480..960)
+  const nudgedRight = computeNudgePosition({
+    id: 'subjek',
+    x: 0,
+    y: 60,
+    w: 6,
+    dir: 'r',
+    rootWidth: 960,
+    activeWidth: 480,
+    activeHeight: 200,
+    otherRects: [rightBox],
+  });
+  assert.equal(nudgedRight.x, 0);
+  assert.equal(nudgedRight.y, 60);
+
+  // Block below leftBox at y=280 nudged up stops at 260 + 14 = 274 (never overlaps leftBox)
+  const nudgedUp = computeNudgePosition({
+    id: 'below',
+    x: 0,
+    y: 280,
+    w: 6,
+    dir: 'u',
+    rootWidth: 960,
+    activeWidth: 480,
+    activeHeight: 80,
+    otherRects: [leftBox],
+  });
+  assert.equal(nudgedUp.y, 274);
+
+  // Already at safe boundary y=274: nudging up stays at 274 (never moves downward!)
+  const nudgedUpAtBoundary = computeNudgePosition({
+    id: 'below',
+    x: 0,
+    y: 274,
+    w: 6,
+    dir: 'u',
+    rootWidth: 960,
+    activeWidth: 480,
+    activeHeight: 80,
+    otherRects: [leftBox],
+  });
+  assert.equal(nudgedUpAtBoundary.y, 274);
+});
+
+test('persisting computeReflowPositions resolves overlaps in one pass with zero drift on subsequent passes', () => {
+  // Mirrors screenshot: Subjek PPN (12/12) and Objek PPN (6/12) both starting at y=60
+  const pass1 = computeReflowPositions([
+    { id: 'subjek', x: 0, y: 60, w: 12, collapsedHeight: 360, extraExpandedHeight: 0 },
+    { id: 'objek', x: 50, y: 60, w: 6, collapsedHeight: 120, extraExpandedHeight: 0 },
+  ]);
+  assert.equal(pass1.subjek, 60);
+  assert.equal(pass1.objek, 434);
+
+  // Once persisted into block.y, a second pass produces identical y (0 shift, 0 drift)
+  const pass2 = computeReflowPositions([
+    { id: 'subjek', x: 0, y: pass1.subjek, w: 12, collapsedHeight: 360, extraExpandedHeight: 0 },
+    { id: 'objek', x: 50, y: pass1.objek, w: 6, collapsedHeight: 120, extraExpandedHeight: 0 },
+  ]);
+  assert.deepEqual(pass2, pass1);
 });
 

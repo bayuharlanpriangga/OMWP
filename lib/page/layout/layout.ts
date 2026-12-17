@@ -336,5 +336,62 @@ export function computeNudgePosition(input: NudgeInput): {
     );
   }
 
+  // Prevent nudging directly into an overlapping neighbor's bounds
+  const MIN_GAP = 14;
+  const xEpsPx = Math.max(1, input.rootWidth * 0.0026);
+  const curLeftPx = (curX / 100) * input.rootWidth;
+
+  if (snapXAxis && input.otherRects.length > 0) {
+    let nextLeftPx = (nextX / 100) * input.rootWidth;
+    for (const other of input.otherRects) {
+      if (other.id === input.id) continue;
+      const overlapsY =
+        curY < other.top + other.height + MIN_GAP &&
+        curY + input.activeHeight + MIN_GAP > other.top;
+      if (!overlapsY) continue;
+
+      const otherRight = other.left + other.width;
+      if (
+        input.dir === 'l' &&
+        curLeftPx >= otherRight - xEpsPx - 1 &&
+        nextLeftPx < otherRight
+      ) {
+        const minAllowedLeft = Math.min(curLeftPx, otherRight + xEpsPx);
+        nextLeftPx = Math.max(nextLeftPx, minAllowedLeft);
+      } else if (
+        input.dir === 'r' &&
+        curLeftPx + input.activeWidth <= other.left + xEpsPx + 1 &&
+        nextLeftPx + input.activeWidth > other.left
+      ) {
+        const maxAllowedLeft = Math.max(
+          curLeftPx,
+          other.left - input.activeWidth - xEpsPx
+        );
+        nextLeftPx = Math.min(nextLeftPx, maxAllowedLeft);
+      }
+    }
+    nextX = Number(
+      clamp((nextLeftPx / input.rootWidth) * 100, 0, maxPct).toFixed(2)
+    );
+  }
+
+  if (input.dir === 'u' && input.otherRects.length > 0) {
+    let minSafeTop = 0;
+    for (const other of input.otherRects) {
+      if (other.id === input.id) continue;
+      const overlapsX =
+        other.left < curLeftPx + input.activeWidth - xEpsPx &&
+        other.left + other.width > curLeftPx + xEpsPx;
+      if (!overlapsX) continue;
+      const otherBot = other.top + other.height;
+      if (otherBot <= curY + 1) {
+        minSafeTop = Math.max(minSafeTop, Math.round(otherBot + MIN_GAP));
+      }
+    }
+    if (minSafeTop > 0 && nextY < minSafeTop) {
+      nextY = Math.min(curY, minSafeTop);
+    }
+  }
+
   return { x: nextX, y: nextY, guides: res.guides };
 }
