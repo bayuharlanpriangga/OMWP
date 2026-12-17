@@ -6,7 +6,7 @@ import {
   type ChartHoveredItem,
 } from '@/lib/page/edit/chart';
 import type { ChartBlock, ThemeId } from '@/lib/deck-types';
-import { ThemeCardEmblem } from '@/components/Theme/CardEmblem';
+import { ThemeCardEmblem } from '@/components/Theme/Card';
 import { MarkupText } from '../Markup/Text';
 import { PageEditChartTypesBatang } from './Types/Batang';
 import { PageEditChartTypesGaris } from './Types/Garis';
