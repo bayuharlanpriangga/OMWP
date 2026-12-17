@@ -1056,6 +1056,10 @@
 .tx {
   margin: 0;
   overflow-wrap: anywhere;
+}
+
+.tx.a-c.s-xl,
+.tx.a-c.s-xxl {
   text-wrap: balance;
 }
 
@@ -9341,7 +9345,6 @@
 [data-theme="tax"] .s-xl,
 [data-theme="tax"] .s-xxl {
   color: #f6f4ee;
-  text-wrap: balance;
   text-shadow:
     0 2px 16px rgba(2, 6, 16, 0.95),
     0 0 24px rgba(230, 184, 76, 0.28),
