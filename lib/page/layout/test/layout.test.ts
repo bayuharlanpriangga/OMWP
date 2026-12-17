@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   computeAlignmentGuides,
+  computeNudgePosition,
   type RectPx,
 } from '../layout';
 
@@ -121,5 +122,71 @@ test('computeAlignmentGuides shows dashed center guide when stacked blocks of un
   assert.equal(centerGuide.position, 300);
   assert.equal(centerGuide.start, 74);
   assert.equal(centerGuide.end, 366);
+});
+
+test('computeNudgePosition never drifts vertically on left/right and always moves in requested direction', () => {
+  const upper: RectPx = { id: 'u1', left: 0, top: 80, width: 320, height: 80 };
+  const side: RectPx = { id: 's1', left: 51, top: 200, width: 320, height: 80 };
+
+  // Left/right must keep y strictly unchanged (zero diagonal drift)
+  const right = computeNudgePosition({
+    id: 'b3',
+    x: 10,
+    y: 220,
+    w: 4,
+    dir: 'r',
+    rootWidth: 960,
+    activeWidth: 320,
+    activeHeight: 80,
+    otherRects: [upper],
+  });
+  assert.equal(right.y, 220);
+  assert.ok(right.x > 10);
+
+  // Even on narrow canvas (1% = 5px < snapThreshold 6px) with neighbor at 51px,
+  // nudging left from 10% (50px) must NEVER snap right or stall
+  const left = computeNudgePosition({
+    id: 'b3',
+    x: 10,
+    y: 220,
+    w: 4,
+    dir: 'l',
+    rootWidth: 500,
+    activeWidth: 166,
+    activeHeight: 80,
+    otherRects: [side],
+  });
+  assert.equal(left.y, 220);
+  assert.equal(left.x, 9);
+
+  // Nudging up must strictly decrease y and never move downward
+  const up = computeNudgePosition({
+    id: 'b3',
+    x: 0,
+    y: 220,
+    w: 4,
+    dir: 'u',
+    rootWidth: 960,
+    activeWidth: 320,
+    activeHeight: 80,
+    otherRects: [upper],
+  });
+  assert.equal(up.x, 0);
+  assert.equal(up.y, 210);
+
+  // Nudging down must strictly increase y
+  const down = computeNudgePosition({
+    id: 'b3',
+    x: 0,
+    y: 220,
+    w: 4,
+    dir: 'd',
+    rootWidth: 960,
+    activeWidth: 320,
+    activeHeight: 80,
+    otherRects: [upper],
+  });
+  assert.equal(down.x, 0);
+  assert.equal(down.y, 230);
 });
 

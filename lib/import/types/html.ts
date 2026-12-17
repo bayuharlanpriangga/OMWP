@@ -573,7 +573,7 @@ function extractBlocksFromContainer(
       continue;
     }
 
-    // Dropdown card format (.card with .ch + .cb)
+    // Dropdown (.card with .ch + .cb) or static Point (.card with .ch only)
     if (hasClass(node, 'card')) {
       const ch = findFirstByTag(node, 'button') ||
         node.children.find(
@@ -596,6 +596,29 @@ function extractBlocksFromContainer(
           ...(badgeText && !/^\d+$/.test(badgeText) ? { badge: badgeText } : {}),
           text: title || 'Poin',
           detail,
+          w: defaultWidth,
+        });
+        continue;
+      }
+      if (ch && !cb) {
+        const badgeEl = ch.children.find(
+          (c): c is HtmlElementNode => c.kind === 'element' && hasClass(c, 'n')
+        );
+        const textNodes = ch.children.filter((c) => c !== badgeEl);
+        const text = normalizeInlineWhitespace(
+          textNodes.map(serializeInline).join('')
+        );
+        const badgeText = badgeEl ? normalizeInlineWhitespace(getPlainText(badgeEl)) : '';
+        const textEl = textNodes.find(
+          (c): c is HtmlElementNode => c.kind === 'element'
+        );
+        const align = textEl ? detectAlign(textEl) : undefined;
+        blocks.push({
+          id: uid(),
+          t: 'point',
+          ...(badgeText && badgeText !== '•' ? { badge: badgeText } : {}),
+          text: text || 'Poin',
+          ...(align ? { align } : {}),
           w: defaultWidth,
         });
         continue;

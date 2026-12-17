@@ -143,6 +143,30 @@ export function SlideBlockContent({
     );
   }
 
+  if (b.t === 'point') {
+    const badgeLabel = b.badge?.trim() ? b.badge : '•';
+    return (
+      <div className="card">
+        <ThemeCardEmblem theme={theme} variant="dd" />
+        <div className="ch ch-static">
+          <span className="n">{badgeLabel}</span>
+          <span className={`flex-1 pr-8 ${b.align ? `a-${b.align}` : 'text-left'}`}>
+            {b.text.trim() ? (
+              <MarkupText
+                text={b.text}
+                live={live}
+                onTermClick={onTermClick}
+                onModalClick={onModalClick}
+              />
+            ) : (
+              'Poin'
+            )}
+          </span>
+        </div>
+      </div>
+    );
+  }
+
   if (b.t === 'dd') {
     const badgeLabel = b.badge?.trim() ? b.badge : String(ddNumber);
     return (

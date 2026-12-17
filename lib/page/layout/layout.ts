@@ -1,4 +1,7 @@
-export { clamp } from '../../presentation/utils';
+import { clamp } from '../../presentation/utils';
+export { clamp };
+
+export type NudgeDirection = 'u' | 'd' | 'l' | 'r';
 
 export interface RectPx {
   id: string;
@@ -242,4 +245,96 @@ export function computeAlignmentGuides(
     snappedTop,
     guides,
   };
+}
+
+export interface NudgeInput {
+  id: string;
+  x: number;
+  y: number;
+  w: number;
+  dir: NudgeDirection;
+  rootWidth: number;
+  activeWidth: number;
+  activeHeight: number;
+  otherRects: RectPx[];
+}
+
+export function computeNudgePosition(input: NudgeInput): {
+  x: number;
+  y: number;
+  guides: AlignmentGuideLine[];
+} {
+  const maxPct = 100 - (input.w / 12) * 100;
+  const curX = clamp(input.x, 0, maxPct);
+  const curY = Math.max(0, Math.round(input.y));
+  const rawX =
+    input.dir === 'l'
+      ? clamp(curX - 1, 0, maxPct)
+      : input.dir === 'r'
+        ? clamp(curX + 1, 0, maxPct)
+        : curX;
+  const rawY =
+    input.dir === 'u'
+      ? Math.max(0, curY - 10)
+      : input.dir === 'd'
+        ? curY + 10
+        : curY;
+
+  const snapXAxis = input.dir === 'l' || input.dir === 'r';
+  const snapYAxis = input.dir === 'u' || input.dir === 'd';
+
+  let res = computeAlignmentGuides(
+    {
+      id: input.id,
+      left: (rawX / 100) * input.rootWidth,
+      top: rawY,
+      width: input.activeWidth,
+      height: input.activeHeight,
+    },
+    input.otherRects,
+    {
+      allowSnapX: snapXAxis,
+      allowSnapY: snapYAxis,
+      snapThreshold: 6,
+      canvasWidth: input.rootWidth,
+      maxLeft: (maxPct / 100) * input.rootWidth,
+    }
+  );
+
+  let nextX = snapXAxis
+    ? Number(clamp((res.snappedLeft / input.rootWidth) * 100, 0, maxPct).toFixed(2))
+    : Number(curX.toFixed(2));
+  let nextY = snapYAxis ? Math.max(0, Math.round(res.snappedTop)) : curY;
+
+  const invalidX =
+    snapXAxis &&
+    ((input.dir === 'l' && rawX < curX && nextX >= curX - 0.05) ||
+      (input.dir === 'r' && rawX > curX && nextX <= curX + 0.05));
+  const invalidY =
+    snapYAxis &&
+    ((input.dir === 'u' && rawY < curY && nextY >= curY) ||
+      (input.dir === 'd' && rawY > curY && nextY <= curY));
+
+  if (invalidX || invalidY) {
+    nextX = Number(rawX.toFixed(2));
+    nextY = rawY;
+    res = computeAlignmentGuides(
+      {
+        id: input.id,
+        left: (nextX / 100) * input.rootWidth,
+        top: nextY,
+        width: input.activeWidth,
+        height: input.activeHeight,
+      },
+      input.otherRects,
+      {
+        allowSnapX: false,
+        allowSnapY: false,
+        snapThreshold: 2,
+        canvasWidth: input.rootWidth,
+      }
+    );
+  }
+
+  return { x: nextX, y: nextY, guides: res.guides };
 }

@@ -4,6 +4,7 @@ import type {
   ConclusionBlock,
   Deck,
   DropdownBlock,
+  PointBlock,
   Slide,
   TableBlock,
   TextBlock,
@@ -70,6 +71,11 @@ export function getSlideTitle(slide: Slide): string {
     (b): b is TitleBlock => b.t === 'title' && stripMarkup(b.text).trim().length > 0
   );
   if (firstTitle) return stripMarkup(firstTitle.text).trim().slice(0, 80);
+
+  const firstPoint = flat.find(
+    (b): b is PointBlock => b.t === 'point' && stripMarkup(b.text).trim().length > 0
+  );
+  if (firstPoint) return stripMarkup(firstPoint.text).split('\n')[0].trim().slice(0, 80);
 
   const firstDd = flat.find(
     (b): b is DropdownBlock => b.t === 'dd' && stripMarkup(b.text).trim().length > 0

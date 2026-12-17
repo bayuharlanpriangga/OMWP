@@ -101,14 +101,16 @@ export function useLayoutInspector({
     }) => {
       if (
         !selectedInfo ||
-        (selectedInfo.block.t !== 'text' && selectedInfo.block.t !== 'title')
+        (selectedInfo.block.t !== 'text' &&
+          selectedInfo.block.t !== 'title' &&
+          selectedInfo.block.t !== 'point')
       ) {
         return;
       }
       updateCurrentSlide((s) =>
         updateBlockInSlide(s, selectedInfo.block.id, (prev) => {
           if (prev.t === 'text') return { ...prev, ...patch };
-          if (prev.t === 'title' && patch.align) {
+          if ((prev.t === 'title' || prev.t === 'point') && patch.align) {
             return { ...prev, align: patch.align };
           }
           return prev;

@@ -23,6 +23,8 @@ export function createBlock(type: Block['t']): Block {
       return createTextBlock('', 'm', 'l', false);
     case 'title':
       return { id: uid(), t: 'title', text: '', w: 12 };
+    case 'point':
+      return { id: uid(), t: 'point', text: '', w: 4 };
     case 'dd':
       return { id: uid(), t: 'dd', text: '', detail: '', w: 4 };
     case 'box':

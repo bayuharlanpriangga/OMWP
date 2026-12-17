@@ -6,6 +6,7 @@ import type {
   ConclusionBlock,
   DropdownBlock,
   ImageBlock,
+  PointBlock,
   TableBlock,
   TextAlign,
   TextBlock,
@@ -99,6 +100,18 @@ export function normalizeBlocks(blocks: Block[]): Block[] {
         ...coords,
       };
       return ttl;
+    }
+    if (raw.t === 'point') {
+      const pb: PointBlock = {
+        id,
+        t: 'point',
+        ...(raw.badge !== undefined ? { badge: String(raw.badge) } : {}),
+        text: raw.text ?? '',
+        ...(raw.align ? { align: raw.align } : {}),
+        w,
+        ...coords,
+      };
+      return pb;
     }
     if (raw.t === 'dd') {
       const db: DropdownBlock = {

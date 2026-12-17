@@ -2,6 +2,7 @@ import type {
   Block,
   Deck,
   DropdownBlock,
+  PointBlock,
   Slide,
   SlideAiContext,
 } from '../deck-types';
@@ -48,6 +49,13 @@ function describeBlockLines(blocks: Block[], scope?: string): string[] {
         : scope || 'Kartu';
       if (boxTitle) lines.push(`[${nextScope}]`);
       lines.push(...describeBlockLines(b.children, nextScope));
+    } else if (b.t === 'point') {
+      const label = b.badge?.trim() || '•';
+      const title = stripMarkup(b.text).replace(/\s*\n+\s*/g, ' ').trim();
+      if (title) {
+        const entry = `Poin ${label}: ${title}`;
+        lines.push(scope ? `[${scope}] ${entry}` : entry);
+      }
     } else if (b.t === 'dd') {
       ddIndex++;
       const label = b.badge?.trim() || String(ddIndex);
@@ -133,6 +141,12 @@ function findSurroundingContextForTerm(slide: Slide, term: string): string {
       if (b.t === 'title' && matches(b.text)) {
         const clean = stripMarkup(b.text).replace(/\s*\n+\s*/g, ' ').trim();
         return containerLabel ? `${containerLabel} > Judul: "${clean}"` : `Judul: "${clean}"`;
+      }
+      if (b.t === 'point' && matches(b.text)) {
+        const clean = stripMarkup(b.text).replace(/\s*\n+\s*/g, ' ').trim();
+        return containerLabel
+          ? `${containerLabel} > Poin: "${clean}"`
+          : `Poin: "${clean}"`;
       }
       if (b.t === 'dd' && (matches(b.text) || matches(b.detail))) {
         const title = stripMarkup(b.text).trim();
@@ -224,9 +238,10 @@ export function buildSlideAiContext(
 ): SlideAiContext {
   const flat = flattenBlocks(slide.blocks);
   const pointsText = flat
-    .filter((b): b is DropdownBlock => b.t === 'dd')
+    .filter((b): b is DropdownBlock | PointBlock => b.t === 'dd' || b.t === 'point')
     .map((b) => {
       const title = stripMarkup(b.text).trim();
+      if (b.t === 'point') return title;
       const detail = stripMarkup(b.detail).replace(/\s*\n+\s*/g, ' ').trim();
       return detail ? `${title}: ${detail}` : title;
     })

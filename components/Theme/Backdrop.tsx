@@ -28,7 +28,7 @@ export function ThemeBackdrop({ theme }: ThemeBackdropProps) {
     const onClick = (e: MouseEvent) => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const target = (e.target as HTMLElement | null)?.closest(
-        '.pbtn, .term, .ch, .pres-fab'
+        '.pbtn, .term, .ch:not(.ch-static), .pres-fab'
       ) as HTMLElement | null;
       if (!target || (target as HTMLButtonElement).disabled) return;
 

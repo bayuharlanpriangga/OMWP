@@ -283,3 +283,59 @@ test('ChartBlock builds AI context, exports SVG chart in standalone HTML, and ro
   assert.ok(foundSun && foundSun.t === 'chart');
   assert.equal(foundSun.series.length, 2);
 });
+
+test('PointBlock normalizes, syncs modals, feeds AI context, exports static card HTML, and imports cleanly', () => {
+  const deck = createDefaultDeck();
+  const pDefault = createBlock('point');
+  if (pDefault.t !== 'point') throw new Error('Expected point block');
+  pDefault.text = 'Poin utama dengan [[Istilah]] dan [[[Popup Poin]]]';
+
+  const pCustom = createBlock('point');
+  if (pCustom.t !== 'point') throw new Error('Expected point block');
+  pCustom.badge = 'A';
+  pCustom.text = 'Poin dengan **badge kustom**';
+  pCustom.align = 'c';
+
+  deck.slides[0].blocks.push(pDefault, pCustom);
+
+  const normalized = loadAndNormalizeDeck(JSON.parse(JSON.stringify(deck)));
+  assert.ok(normalized);
+  assert.equal(normalized.slides[0].modals?.length, 1);
+  assert.equal(normalized.slides[0].modals?.[0].title, 'Popup Poin');
+
+  const ctx = buildSlideAiContext(normalized, normalized.slides[0], 'Istilah');
+  assert.equal(ctx.slideTitle, 'Poin utama dengan Istilah dan Popup Poin');
+  assert.ok(ctx.pointsText.includes('Poin utama dengan Istilah'));
+  assert.ok(ctx.pointsText.includes('Poin dengan badge kustom'));
+  assert.ok(ctx.slideContentOutline?.includes('Poin •: Poin utama'));
+  assert.ok(ctx.slideContentOutline?.includes('Poin A: Poin dengan badge kustom'));
+  assert.ok(ctx.surroundingContext?.includes('Istilah'));
+
+  const html = buildStandaloneHtml(normalized);
+  assert.ok(html.includes('.ch.ch-static{cursor:default}'));
+  assert.ok(html.includes("else if(b.t==='point')"));
+
+  const roundTrip = importDeckFromHtml(html);
+  assert.ok(roundTrip);
+  const importedPoints = roundTrip.deck.slides[0].blocks.filter((b) => b.t === 'point');
+  assert.equal(importedPoints.length, 2);
+  assert.equal(importedPoints[0].t === 'point' ? importedPoints[0].badge : 'x', undefined);
+  assert.equal(importedPoints[1].t === 'point' ? importedPoints[1].badge : '', 'A');
+  assert.equal(importedPoints[1].t === 'point' ? importedPoints[1].align : '', 'c');
+
+  // Generic HTML DOM fallback: .card with .ch (no .cb) imports as PointBlock
+  const genericHtml = `
+    <section class="slide">
+      <div class="card"><div class="ch ch-static"><span class="n">•</span><span>Poin <strong>bullet</strong> default</span></div></div>
+      <div class="card"><div class="ch ch-static"><span class="n">01</span><span class="a-r">Poin bernomor kustom</span></div></div>
+    </section>
+  `;
+  const genericImported = importDeckFromHtml(genericHtml);
+  assert.ok(genericImported);
+  const genericPoints = genericImported.deck.slides[0].blocks.filter((b) => b.t === 'point');
+  assert.equal(genericPoints.length, 2);
+  assert.equal(genericPoints[0].t === 'point' ? genericPoints[0].badge : 'x', undefined);
+  assert.equal(genericPoints[0].t === 'point' ? genericPoints[0].text : '', 'Poin **bullet** default');
+  assert.equal(genericPoints[1].t === 'point' ? genericPoints[1].badge : '', '01');
+  assert.equal(genericPoints[1].t === 'point' ? genericPoints[1].align : '', 'r');
+});

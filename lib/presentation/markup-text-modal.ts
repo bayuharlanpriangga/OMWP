@@ -13,7 +13,7 @@ export function scanModalTitles(slide: Slide): string[] {
     });
   };
   walkBlocks(slide.blocks, (b) => {
-    if (b.t === 'text' || b.t === 'concl' || b.t === 'title') {
+    if (b.t === 'text' || b.t === 'concl' || b.t === 'title' || b.t === 'point') {
       collectFromString(b.text);
     } else if (b.t === 'dd') {
       collectFromString(b.detail);

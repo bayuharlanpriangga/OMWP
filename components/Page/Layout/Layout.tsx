@@ -6,13 +6,11 @@ import { Move, Scaling } from 'lucide-react';
 import {
   clamp,
   computeAlignmentGuides,
+  computeNudgePosition,
   type AlignmentGuideLine,
   type RectPx,
 } from '@/lib/page/layout/layout';
-import {
-  computeReflowPositions,
-  computeVisualOrder,
-} from '@/lib/page/present/present';
+import { computeVisualOrder } from '@/lib/page/present/present';
 import type { Block, Slide, ThemeId } from '@/lib/deck-types';
 import { SlideBlockContent } from '../../Presentation/Presentation';
 
@@ -108,7 +106,6 @@ export function PageLayoutEditor({
       ) as HTMLElement[];
 
       let foundTarget = false;
-      let activeTop = 0;
       let activeWidth = (fallbackW / 12) * rootWidth;
       let activeHeight = 60;
       const otherRects: RectPx[] = [];
@@ -118,7 +115,6 @@ export function PageLayoutEditor({
         if (!id) continue;
         if (id === targetId) {
           foundTarget = true;
-          activeTop = el.offsetTop;
           activeWidth = el.offsetWidth || activeWidth;
           activeHeight = el.offsetHeight || activeHeight;
         } else {
@@ -133,7 +129,7 @@ export function PageLayoutEditor({
       }
 
       if (!foundTarget) return null;
-      return { rootWidth, activeTop, activeWidth, activeHeight, otherRects };
+      return { rootWidth, activeWidth, activeHeight, otherRects };
     },
     []
   );
@@ -145,78 +141,39 @@ export function PageLayoutEditor({
         const measured = measureCanvasBlocks(block.id, block.w);
         const maxPct = 100 - (block.w / 12) * 100;
         const curX = clamp(block.x ?? 0, 0, maxPct);
-        const curY = measured ? Math.round(measured.activeTop) : (block.y ?? 0);
-        const rawX =
-          dir === 'l'
-            ? clamp(curX - 1, 0, maxPct)
-            : dir === 'r'
-              ? clamp(curX + 1, 0, maxPct)
-              : curX;
-        const rawY =
-          dir === 'u'
-            ? Math.max(0, curY - 10)
-            : dir === 'd'
-              ? curY + 10
-              : curY;
+        const curY = Math.max(0, Math.round(block.y ?? 0));
 
         if (!measured) {
+          const rawX =
+            dir === 'l'
+              ? clamp(curX - 1, 0, maxPct)
+              : dir === 'r'
+                ? clamp(curX + 1, 0, maxPct)
+                : curX;
+          const rawY =
+            dir === 'u'
+              ? Math.max(0, curY - 10)
+              : dir === 'd'
+                ? curY + 10
+                : curY;
           return { x: Number(rawX.toFixed(2)), y: rawY };
         }
 
         const { rootWidth, activeWidth, activeHeight, otherRects } = measured;
-        const snapXAxis = dir === 'l' || dir === 'r';
-        const snapYAxis = dir === 'u' || dir === 'd';
-
-        let res = computeAlignmentGuides(
-          {
-            id: block.id,
-            left: (rawX / 100) * rootWidth,
-            top: rawY,
-            width: activeWidth,
-            height: activeHeight,
-          },
+        const result = computeNudgePosition({
+          id: block.id,
+          x: curX,
+          y: curY,
+          w: block.w,
+          dir,
+          rootWidth,
+          activeWidth,
+          activeHeight,
           otherRects,
-          {
-            allowSnapX: snapXAxis,
-            allowSnapY: snapYAxis,
-            snapThreshold: 6,
-            canvasWidth: rootWidth,
-            maxLeft: (maxPct / 100) * rootWidth,
-          }
-        );
+        });
 
-        let nextX = Number(
-          clamp((res.snappedLeft / rootWidth) * 100, 0, maxPct).toFixed(2)
-        );
-        let nextY = Math.max(0, Math.round(res.snappedTop));
-
-        const stalledX =
-          snapXAxis && rawX !== curX && Math.abs(nextX - curX) < 0.05;
-        const stalledY = snapYAxis && rawY !== curY && nextY === curY;
-
-        if (stalledX || stalledY) {
-          nextX = Number(rawX.toFixed(2));
-          nextY = rawY;
-          res = computeAlignmentGuides(
-            {
-              id: block.id,
-              left: (nextX / 100) * rootWidth,
-              top: nextY,
-              width: activeWidth,
-              height: activeHeight,
-            },
-            otherRects,
-            {
-              allowSnapX: false,
-              allowSnapY: false,
-              snapThreshold: 2,
-              canvasWidth: rootWidth,
-            }
-          );
-        }
-
-        setGuides(res.guides, 1800);
-        return { x: nextX, y: nextY };
+        setGuides(result.guides, 1800);
+        return { x: result.x, y: result.y };
       },
 
       showResizeGuides(block, nextW) {
@@ -283,31 +240,11 @@ export function PageLayoutEditor({
       return;
     }
 
-    const isDragging = dragStateRef.current !== null;
-    const nextTops = isDragging
-      ? null
-      : computeReflowPositions(
-          slide.blocks
-            .map((b) => {
-              const el = children.find((c) => c.dataset.id === b.id);
-              if (!el || b.y == null) return null;
-              return {
-                id: b.id,
-                x: b.x ?? 0,
-                y: b.y,
-                w: b.w,
-                collapsedHeight: el.offsetHeight,
-                extraExpandedHeight: 0,
-              };
-            })
-            .filter((x): x is NonNullable<typeof x> => x !== null)
-        );
-
     let bottom = 0;
     for (const b of slide.blocks) {
       const el = children.find((c) => c.dataset.id === b.id);
       if (!el) continue;
-      const top = nextTops ? (nextTops[b.id] ?? b.y ?? 0) : (b.y ?? 0);
+      const top = Math.max(0, b.y ?? 0);
       el.style.top = `${top}px`;
       bottom = Math.max(bottom, top + el.offsetHeight);
     }
@@ -558,7 +495,7 @@ export function PageLayoutEditor({
       startY: e.clientY,
       startScrollY: scrollEl ? scrollEl.scrollTop : window.scrollY,
       origX: clamp(block.x ?? 0, 0, 100 - (block.w / 12) * 100),
-      origY: measured ? Math.round(measured.activeTop) : (block.y ?? 0),
+      origY: Math.max(0, Math.round(block.y ?? 0)),
       origW: block.w,
       rootWidth,
       colWidth: Math.max(1, rect.width / 12),

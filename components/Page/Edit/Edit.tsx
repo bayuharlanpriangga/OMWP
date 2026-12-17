@@ -10,6 +10,7 @@ import {
   BarChart3,
   Bold,
   BookOpen,
+  ChevronDown,
   Copy,
   Download,
   Eye,
@@ -23,6 +24,7 @@ import {
   Sparkles,
   Trash2,
   Underline,
+  Upload,
 } from 'lucide-react';
 import {
   BLOCK_NAMES,
@@ -364,6 +366,133 @@ function RichMarkupTextarea({
   );
 }
 
+function IoActionPopover({
+  label,
+  icon,
+  importLabel,
+  exportLabel,
+  active = false,
+  onImport,
+  onExport,
+}: {
+  label: string;
+  icon: React.ReactNode;
+  importLabel: string;
+  exportLabel: string;
+  active?: boolean;
+  onImport: () => void;
+  onExport: () => void;
+}) {
+  const popoverId = React.useId();
+  const triggerRef = React.useRef<HTMLButtonElement>(null);
+  const popoverRef = React.useRef<HTMLDivElement>(null);
+  const [isOpen, setIsOpen] = React.useState(false);
+
+  const positionFallback = React.useCallback(() => {
+    const trigger = triggerRef.current;
+    const pop = popoverRef.current;
+    if (!trigger || !pop) return;
+    if (typeof CSS !== 'undefined' && CSS.supports('position-area', 'block-end')) {
+      return;
+    }
+    const tr = trigger.getBoundingClientRect();
+    const pr = pop.getBoundingClientRect();
+    const gap = 6;
+    const fitsBelow = tr.bottom + gap + pr.height <= window.innerHeight - 8;
+    const top = fitsBelow
+      ? tr.bottom + gap
+      : Math.max(8, tr.top - gap - pr.height);
+    const left = Math.max(
+      8,
+      Math.min(tr.left, window.innerWidth - pr.width - 8)
+    );
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+  }, []);
+
+  React.useEffect(() => {
+    const pop = popoverRef.current;
+    if (!pop) return;
+    const onToggle = (e: Event) => {
+      const toggleEvent = e as ToggleEvent;
+      const open = toggleEvent.newState === 'open';
+      setIsOpen(open);
+      if (open) {
+        positionFallback();
+      }
+    };
+    pop.addEventListener('toggle', onToggle);
+    return () => pop.removeEventListener('toggle', onToggle);
+  }, [positionFallback]);
+
+  React.useEffect(() => {
+    if (!isOpen) return;
+    if (typeof CSS !== 'undefined' && CSS.supports('position-area', 'block-end')) {
+      return;
+    }
+    window.addEventListener('resize', positionFallback);
+    window.addEventListener('scroll', positionFallback, true);
+    return () => {
+      window.removeEventListener('resize', positionFallback);
+      window.removeEventListener('scroll', positionFallback, true);
+    };
+  }, [isOpen, positionFallback]);
+
+  const closePopover = () => {
+    popoverRef.current?.hidePopover?.();
+  };
+
+  return (
+    <>
+      <button
+        ref={triggerRef}
+        type="button"
+        className={`pbtn ${isOpen || active ? 'on' : ''}`}
+        aria-expanded={isOpen}
+        popoverTarget={popoverId}
+      >
+        {icon}
+        <span>{label}</span>
+        <ChevronDown
+          className={`w-3.5 h-3.5 transition-transform duration-150 ${
+            isOpen ? 'rotate-180' : ''
+          }`}
+          aria-hidden="true"
+        />
+      </button>
+      <div
+        ref={popoverRef}
+        id={popoverId}
+        popover="auto"
+        className="io-popover"
+      >
+        <button
+          type="button"
+          className="io-popover-item"
+          onClick={() => {
+            closePopover();
+            onImport();
+          }}
+        >
+          <Upload className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>{importLabel}</span>
+        </button>
+        <button
+          type="button"
+          className="io-popover-item"
+          onClick={() => {
+            closePopover();
+            onExport();
+          }}
+        >
+          <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>{exportLabel}</span>
+        </button>
+      </div>
+    </>
+  );
+}
+
 export function PageContentEditor({
   deck,
   slideIndex,
@@ -602,6 +731,47 @@ export function PageContentEditor({
                 );
               })}
             </div>
+          </div>
+        )}
+
+        {b.t === 'point' && (
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                className="pinput !w-20 sm:!w-24 shrink-0 text-center font-bold"
+                placeholder="•"
+                aria-label={PAGE_CONTENT_EDITOR_LABELS.block.pointBadgeAria}
+                title={PAGE_CONTENT_EDITOR_LABELS.block.pointBadgeTitle}
+                value={b.badge ?? ''}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  onUpdateBlock(b.id, (prev) =>
+                    prev.t === 'point' ? { ...prev, badge: val } : prev
+                  );
+                }}
+              />
+              <span className="text-xs opacity-70">
+                {PAGE_CONTENT_EDITOR_LABELS.block.pointBadgeHint}
+              </span>
+            </div>
+            <RichMarkupTextarea
+              blockId={b.id}
+              value={b.text}
+              placeholder={PAGE_CONTENT_EDITOR_LABELS.block.pointTextPlaceholder}
+              align={b.align || 'l'}
+              allowWholeBlockStyle={false}
+              onChange={(val) =>
+                onUpdateBlock(b.id, (prev) =>
+                  prev.t === 'point' ? { ...prev, text: val } : prev
+                )
+              }
+              onChangeAlign={(al) =>
+                onUpdateBlock(b.id, (prev) =>
+                  prev.t === 'point' ? { ...prev, align: al } : prev
+                )
+              }
+            />
           </div>
         )}
 
@@ -968,32 +1138,26 @@ export function PageContentEditor({
 
       {/* Export / Import */}
       <div className="pt-4 border-t border-current/15 space-y-3">
-        <div className="flex flex-wrap gap-2">
-          <button type="button" className="pbtn" onClick={onExportHtml}>
-            <Download className="w-4 h-4" aria-hidden="true" />
-            <span>{PAGE_CONTENT_EDITOR_LABELS.io.exportHtmlButton}</span>
-          </button>
-          <button type="button" className="pbtn" onClick={onExportJson}>
-            <FileJson className="w-4 h-4" aria-hidden="true" />
-            <span>{PAGE_CONTENT_EDITOR_LABELS.io.exportJsonButton}</span>
-          </button>
-          <button
-            type="button"
-            className="pbtn"
-            onClick={() => jsonInputRef.current?.click()}
-          >
-            <FolderOpen className="w-4 h-4" aria-hidden="true" />
-            <span>{PAGE_CONTENT_EDITOR_LABELS.io.importJsonButton}</span>
-          </button>
-          <button
-            type="button"
-            className={`pbtn ${showHtmlImport ? 'on' : ''}`}
-            aria-expanded={showHtmlImport}
-            onClick={() => setShowHtmlImport((v) => !v)}
-          >
-            <FileCode2 className="w-4 h-4" aria-hidden="true" />
-            <span>{PAGE_CONTENT_EDITOR_LABELS.io.importHtmlButton}</span>
-          </button>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <IoActionPopover
+              label={PAGE_CONTENT_EDITOR_LABELS.io.htmlButton}
+              icon={<FileCode2 className="w-4 h-4" aria-hidden="true" />}
+              importLabel={PAGE_CONTENT_EDITOR_LABELS.io.importOption}
+              exportLabel={PAGE_CONTENT_EDITOR_LABELS.io.exportOption}
+              active={showHtmlImport}
+              onImport={() => setShowHtmlImport(true)}
+              onExport={onExportHtml}
+            />
+            <IoActionPopover
+              label={PAGE_CONTENT_EDITOR_LABELS.io.jsonButton}
+              icon={<FileJson className="w-4 h-4" aria-hidden="true" />}
+              importLabel={PAGE_CONTENT_EDITOR_LABELS.io.importOption}
+              exportLabel={PAGE_CONTENT_EDITOR_LABELS.io.exportOption}
+              onImport={() => jsonInputRef.current?.click()}
+              onExport={onExportJson}
+            />
+          </div>
           <button type="button" className="pbtn" onClick={onResetDeck}>
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
             <span>{PAGE_CONTENT_EDITOR_LABELS.io.resetDeckButton}</span>

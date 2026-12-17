@@ -41,6 +41,12 @@ export interface TextBlock extends BaseBlock {
   u?: boolean;
 }
 
+export interface PointBlock extends BaseBlock {
+  t: 'point';
+  badge?: string;
+  text: string;
+}
+
 export interface DropdownBlock extends BaseBlock {
   t: 'dd';
   badge?: string;
@@ -97,6 +103,7 @@ export interface ChartBlock extends BaseBlock {
 export type Block =
   | TextBlock
   | TitleBlock
+  | PointBlock
   | DropdownBlock
   | ImageBlock
   | BoxBlock

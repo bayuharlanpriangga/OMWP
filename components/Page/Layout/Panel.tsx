@@ -199,7 +199,7 @@ export function PageLayoutEditorPanel({
         </div>
       )}
 
-      {block.t === 'title' && (
+      {(block.t === 'title' || block.t === 'point') && (
         <div className="flex flex-wrap items-center gap-2 mt-2.5">
           {ALIGNS.map((al) => (
             <button
