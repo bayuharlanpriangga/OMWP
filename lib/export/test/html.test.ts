@@ -312,7 +312,7 @@ test('PointBlock normalizes, syncs modals, feeds AI context, exports static card
   assert.ok(ctx.surroundingContext?.includes('Istilah'));
 
   const html = buildStandaloneHtml(normalized);
-  assert.ok(html.includes('.ch.ch-static{cursor:default}'));
+  assert.ok(html.includes('.ch.ch-static,[data-theme] .ch.ch-static{align-items:flex-start;padding:4px 2px;min-height:0;cursor:default}'));
   assert.ok(html.includes("else if(b.t==='point')"));
 
   const roundTrip = importDeckFromHtml(html);
@@ -323,11 +323,11 @@ test('PointBlock normalizes, syncs modals, feeds AI context, exports static card
   assert.equal(importedPoints[1].t === 'point' ? importedPoints[1].badge : '', 'A');
   assert.equal(importedPoints[1].t === 'point' ? importedPoints[1].align : '', 'c');
 
-  // Generic HTML DOM fallback: .card with .ch (no .cb) imports as PointBlock
+  // Generic HTML DOM fallback: unwrapped .ch.ch-static and legacy .card > .ch both import as PointBlock
   const genericHtml = `
     <section class="slide">
-      <div class="card"><div class="ch ch-static"><span class="n">•</span><span>Poin <strong>bullet</strong> default</span></div></div>
-      <div class="card"><div class="ch ch-static"><span class="n">01</span><span class="a-r">Poin bernomor kustom</span></div></div>
+      <div class="ch ch-static"><span class="n">•</span><span class="pt-body">Poin <strong>bullet</strong> default</span></div>
+      <div class="card"><div class="ch ch-static"><span class="n">01</span><span class="pt-body a-r">Poin bernomor kustom</span></div></div>
     </section>
   `;
   const genericImported = importDeckFromHtml(genericHtml);

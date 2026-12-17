@@ -309,7 +309,6 @@ main{position:relative;z-index:1;flex:1 0 auto;display:flex;flex-direction:colum
 [data-theme=tax] .card::after{content:none}
 [data-theme=tax] .card.open{border-color:#e6b84c;border-top-color:#fef08a;box-shadow:0 0 0 1px rgba(230,184,76,.4)}
 .ch{display:flex;width:100%;gap:10px;align-items:center;text-align:left;background:none;border:0;padding:14px;min-height:52px;font-weight:600;font-size:17px;line-height:1.4;cursor:pointer}
-.ch.ch-static{cursor:default}
 .ch .n{flex:none;min-width:30px;height:30px;padding:0 6px;border:3px solid var(--ln);border-radius:999px;display:grid;place-items:center;background:var(--acc2);font-size:14px;line-height:1;font-family:'Space Mono',monospace}
 [data-theme=default] .ch{padding:16px;min-height:56px}
 [data-theme=default] .ch .n{border:0;border-radius:0;clip-path:polygon(25% 0%,75% 0%,100% 25%,100% 75%,75% 100%,25% 100%,0% 75%,0% 25%);background:#A9C6DC;color:#0D0D0D}
@@ -356,6 +355,8 @@ main{position:relative;z-index:1;flex:1 0 auto;display:flex;flex-direction:colum
 [data-theme=tax] .ch{padding:16px 20px;min-height:58px;color:#f6f4ee;letter-spacing:.015em}
 [data-theme=tax] .ch .n{min-width:32px;height:32px;padding:0 8px;border:0;border-radius:0;clip-path:polygon(6px 0%,calc(100% - 6px) 0%,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0% calc(100% - 6px),0% 6px);background:rgba(16,40,82,.94);color:#f5d37a;box-shadow:inset 0 0 0 1.5px #e6b84c}
 [data-theme=tax] .card.open .n{background:#e6b84c;color:#040b18;box-shadow:none}
+.ch.ch-static,[data-theme] .ch.ch-static{align-items:flex-start;padding:4px 2px;min-height:0;cursor:default}
+.ch.ch-static>.pt-body{flex:1;min-width:0;padding-top:3px}
 .cb{display:none;margin:0 14px 14px;padding-top:12px;border-top:3px dashed var(--ln)}.card.open .cb{display:block}
 [data-theme=default] .cb,[data-theme=cyberpunk] .cb,[data-theme=hacker] .cb,[data-theme=astronomi] .cb,[data-theme=ghost] .cb,[data-theme=halloween] .cb,[data-theme=aquarium] .cb,[data-theme=detective] .cb,[data-theme=summer] .cb,[data-theme=pixel] .cb,[data-theme=zodiac] .cb,[data-theme=tarot] .cb,[data-theme=joker] .cb,[data-theme=ai] .cb,[data-theme=tax] .cb{margin:0 16px 16px;padding-top:14px}
 [data-theme=default] .cb{border-top:1px solid #A9C6DC}
@@ -860,7 +861,7 @@ const renderBlocks=(arr,isRoot)=>{let n=0;const ord=isRoot?visualOrd(arr):{};ret
   if(b.t==='text')h='<div class="s-'+(b.size||'m')+' a-'+(b.align||'l')+(b.b?' bd':'')+(b.i?' it':'')+(b.u?' ul':'')+'">'+fmt(b.text)+'</div>';
   else if(b.t==='title')h='<div class="bt bt-sub'+(b.align?' a-'+b.align:'')+'">'+fmt(b.text)+'</div>';
   else if(b.t==='img')h=b.src?'<div class="im-frame"><img class="im" src="'+esc(b.src)+'" alt="'+esc(b.alt)+'"></div>':'';
-  else if(b.t==='point'){const bd=(b.badge&&String(b.badge).trim())?b.badge:'•';h='<div class="card">'+cardEmblem('dd')+'<div class="ch ch-static"><span class="n">'+esc(bd)+'</span><span style="flex:1"'+(b.align?' class="a-'+b.align+'"':'')+'>'+(String(b.text||'').trim()?fmt(b.text):'Poin')+'</span></div></div>'}
+  else if(b.t==='point'){const bd=(b.badge&&String(b.badge).trim())?b.badge:'•';h='<div class="ch ch-static"><span class="n">'+esc(bd)+'</span><span class="pt-body'+(b.align?' a-'+b.align:'')+'">'+(String(b.text||'').trim()?fmt(b.text):'Poin')+'</span></div>'}
   else if(b.t==='dd'){n++;const o=open.has(b.id);const bd=(b.badge&&String(b.badge).trim())?b.badge:String(n);h='<div class="card'+(o?' open':'')+'">'+cardEmblem('dd')+'<button class="ch" data-card="'+b.id+'"><span class="n">'+esc(bd)+'</span><span>'+esc(b.text)+'</span></button><div class="cb">'+fmt(b.detail)+'</div></div>'}
   else if(b.t==='box')h='<div class="card box">'+cardEmblem('box')+(b.title?'<div class="bt">'+fmt(b.title)+'</div>':'')+'<div class="cv">'+renderBlocks(b.children||[],false)+'</div></div>';
   else if(b.t==='table'){const hdrs=b.headers||['Kolom 1'],rows=b.rows||[],ws=tblWidths(hdrs,b.colWidths);h='<div class="ptbl-wrap"><table class="ptbl"><colgroup>'+ws.map(w=>'<col style="width:'+w.toFixed(2)+'%">').join('')+'</colgroup><thead><tr>'+hdrs.map(hd=>'<th>'+fmt(hd)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(rw=>'<tr>'+hdrs.map((_,ci)=>'<td>'+fmt((rw||[])[ci]||'')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
@@ -924,18 +925,17 @@ const reflowFree=()=>{
     const extra=Math.max(0,curH-colH);
     const wPct=Math.max(1,Math.min(12,b.w))/12*100;
     const x0=Math.max(0,Math.min(100-wPct,b.x||0));
-    return {id:b.id,el,idx:bi,x0,x1:x0+wPct,y:Math.max(0,b.y),ch:colH,ex:extra,ft:Math.max(0,b.y),sh:0};
+    return {id:b.id,el,idx:bi,x0,x1:x0+wPct,y:Math.max(0,b.y),ch:colH,ex:extra,ft:Math.max(0,b.y)};
   }).filter(Boolean).sort((a,b)=>a.y-b.y||a.x0-b.x0||a.idx-b.idx);
   let bot=0;
   for(let i=0;i<items.length;i++){
-    const c=items[i];let t=c.y,ms=0;
+    const c=items[i];let t=c.y;
     for(let k=0;k<i;k++){
       const p=items[k];
       if(!(p.x0<c.x1-.25&&p.x1>c.x0+.25))continue;
-      if(c.y>=p.y+p.ch-2){const ps=p.sh+p.ex;if(ps>ms)ms=ps;t=Math.max(t,c.y+ps)}
       const safe=p.ft+p.ch+p.ex+14;if(safe>t)t=safe;
     }
-    c.ft=t;c.sh=Math.max(ms,t-c.y);
+    c.ft=t;
     const rt=Math.round(t);
     c.el.style.top=rt+'px';
     bot=Math.max(bot,rt+c.el.offsetHeight);

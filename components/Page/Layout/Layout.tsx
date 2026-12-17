@@ -442,7 +442,7 @@ export function PageLayoutEditor({
 
       if (d.kind === 'resize') {
         const raw = d.origW + (e.clientX - d.startX) / d.colWidth;
-        const nextW = clamp(Math.round(raw * 2) / 2, 1, 12);
+        const nextW = clamp(Math.round(raw * 4) / 4, 1, 12);
         const activeEl = rootRef.current
           ? (Array.from(rootRef.current.children).find(
               (el) =>

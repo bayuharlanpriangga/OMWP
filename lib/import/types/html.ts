@@ -573,6 +573,31 @@ function extractBlocksFromContainer(
       continue;
     }
 
+    // Standalone static Point (.ch.ch-static without .card wrapper)
+    if (hasClass(node, 'ch') && hasClass(node, 'ch-static')) {
+      const badgeEl = node.children.find(
+        (c): c is HtmlElementNode => c.kind === 'element' && hasClass(c, 'n')
+      );
+      const textNodes = node.children.filter((c) => c !== badgeEl);
+      const text = normalizeInlineWhitespace(
+        textNodes.map(serializeInline).join('')
+      );
+      const badgeText = badgeEl ? normalizeInlineWhitespace(getPlainText(badgeEl)) : '';
+      const textEl = textNodes.find(
+        (c): c is HtmlElementNode => c.kind === 'element'
+      );
+      const align = textEl ? detectAlign(textEl) : undefined;
+      blocks.push({
+        id: uid(),
+        t: 'point',
+        ...(badgeText && badgeText !== '•' ? { badge: badgeText } : {}),
+        text: text || 'Poin',
+        ...(align ? { align } : {}),
+        w: defaultWidth,
+      });
+      continue;
+    }
+
     // Dropdown (.card with .ch + .cb) or static Point (.card with .ch only)
     if (hasClass(node, 'card')) {
       const ch = findFirstByTag(node, 'button') ||

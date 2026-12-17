@@ -84,22 +84,20 @@ function ModalBlockList({
                 <p className="text-sm italic opacity-60">(gambar kosong)</p>
               ))}
             {b.t === 'point' && (
-              <div className="card">
-                <div className="ch ch-static">
-                  <span className="n">{b.badge?.trim() ? b.badge : '•'}</span>
-                  <span className={`flex-1 ${b.align ? `a-${b.align}` : 'text-left'}`}>
-                    {b.text.trim() ? (
-                      <MarkupText
-                        text={b.text}
-                        live={true}
-                        insideModal={true}
-                        onTermClick={onTermClick}
-                      />
-                    ) : (
-                      'Poin'
-                    )}
-                  </span>
-                </div>
+              <div className="ch ch-static">
+                <span className="n">{b.badge?.trim() ? b.badge : '•'}</span>
+                <span className={`pt-body ${b.align ? `a-${b.align}` : 'text-left'}`}>
+                  {b.text.trim() ? (
+                    <MarkupText
+                      text={b.text}
+                      live={true}
+                      insideModal={true}
+                      onTermClick={onTermClick}
+                    />
+                  ) : (
+                    'Poin'
+                  )}
+                </span>
               </div>
             )}
             {b.t === 'dd' && (

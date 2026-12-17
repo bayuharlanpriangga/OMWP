@@ -58,7 +58,8 @@ const X_OVERLAP_EPSILON = 0.25;
 
 /**
  * Computes top offsets for free-positioned blocks so:
- * 1. Expanding dropdowns/conclusions push down blocks below them while preserving original spacing.
+ * 1. Expanding dropdowns/conclusions only push down lower blocks when they would actually collide
+ *    (keeping a clean minimum vertical gap instead of pushing across large empty spaces).
  * 2. Switching to narrower devices (where wrapped text increases block height) automatically
  *    pushes lower horizontally-overlapping blocks down so blocks never overlap each other.
  */
@@ -81,7 +82,6 @@ export function computeReflowPositions(
         collapsedH,
         extraH,
         finalTop: Math.max(0, it.y),
-        shift: 0,
       };
     })
     .sort((a, b) => a.y - b.y || a.x0 - b.x0 || a.idx - b.idx);
@@ -90,7 +90,6 @@ export function computeReflowPositions(
   for (let i = 0; i < sorted.length; i++) {
     const curr = sorted[i];
     let targetTop = Math.max(0, curr.y);
-    let maxShift = 0;
 
     for (let k = 0; k < i; k++) {
       const prev = sorted[k];
@@ -99,19 +98,9 @@ export function computeReflowPositions(
         prev.x1 > curr.x0 + X_OVERLAP_EPSILON;
       if (!overlapsX) continue;
 
-      const prevCollapsedBot = prev.y + prev.collapsedH;
       const prevFinalBot = prev.finalTop + prev.collapsedH + prev.extraH;
 
-      // Preserve intentional spacing when an upper block shifts or expands
-      if (curr.y >= prevCollapsedBot - 2) {
-        const preservedShift = prev.shift + prev.extraH;
-        if (preservedShift > maxShift) {
-          maxShift = preservedShift;
-        }
-        targetTop = Math.max(targetTop, curr.y + preservedShift);
-      }
-
-      // Cross-device collision guard: never let an upper block overlap a lower block
+      // Push lower block only when the upper block (expanded or wrapped taller) would collide
       const minSafeTop = prevFinalBot + minGap;
       if (minSafeTop > targetTop) {
         targetTop = minSafeTop;
@@ -119,7 +108,6 @@ export function computeReflowPositions(
     }
 
     curr.finalTop = targetTop;
-    curr.shift = Math.max(maxShift, targetTop - Math.max(0, curr.y));
     result[curr.id] = Math.round(targetTop);
   }
   return result;

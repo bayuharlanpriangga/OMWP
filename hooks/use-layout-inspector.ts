@@ -62,10 +62,12 @@ export function useLayoutInspector({
     (delta: number) => {
       if (!selectedInfo) return;
       const b = selectedInfo.block;
-      const nextW = clamp(b.w + delta, 1, 12);
+      const snapWidth = (val: number) =>
+        clamp(Math.round(val * 4) / 4, 1, 12);
+      const nextW = snapWidth(b.w + delta);
       updateCurrentSlide((s) =>
         updateBlockInSlide(s, b.id, (prev) => {
-          const w = clamp(prev.w + delta, 1, 12);
+          const w = snapWidth(prev.w + delta);
           const maxPct = 100 - (w / 12) * 100;
           return {
             ...prev,

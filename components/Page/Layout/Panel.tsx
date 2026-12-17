@@ -135,7 +135,7 @@ export function PageLayoutEditorPanel({
         <button
           type="button"
           className="pbtn sm"
-          onClick={() => onResizeWidth(-1)}
+          onClick={() => onResizeWidth(isTopLevel ? -0.25 : -1)}
         >
           <Minus className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Kecil</span>
@@ -143,7 +143,7 @@ export function PageLayoutEditorPanel({
         <button
           type="button"
           className="pbtn sm"
-          onClick={() => onResizeWidth(1)}
+          onClick={() => onResizeWidth(isTopLevel ? 0.25 : 1)}
         >
           <span>Besar</span>
           <Plus className="w-3.5 h-3.5" aria-hidden="true" />

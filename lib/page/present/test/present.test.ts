@@ -6,7 +6,7 @@ import {
   measureBlockExpandedMetrics,
 } from '../present';
 
-test('computeReflowPositions pushes down horizontally overlapping blocks below an expanded block', () => {
+test('computeReflowPositions pushes down horizontally overlapping blocks only as much as needed when expanded', () => {
   const offsets = computeReflowPositions([
     { id: 'leftTop', x: 0, y: 100, w: 6, collapsedHeight: 60, extraExpandedHeight: 90 },
     { id: 'leftBottom', x: 0, y: 180, w: 6, collapsedHeight: 60, extraExpandedHeight: 0 },
@@ -14,8 +14,27 @@ test('computeReflowPositions pushes down horizontally overlapping blocks below a
   ]);
 
   assert.equal(offsets.leftTop, 100);
-  assert.equal(offsets.leftBottom, 270);
+  // Expanded leftTop ends at 250 -> leftBottom shifts just enough to keep 14px gap (264), not 270
+  assert.equal(offsets.leftBottom, 264);
   assert.equal(offsets.rightColumn, 180);
+});
+
+test('computeReflowPositions keeps lower blocks in place when expanded dropdown fits in the empty space above them', () => {
+  // Card 1 expands from 170 -> 380 while Card 5 starts at 450 (fits with 70px to spare)
+  const fits = computeReflowPositions([
+    { id: 'card1', x: 0, y: 110, w: 4, collapsedHeight: 60, extraExpandedHeight: 210 },
+    { id: 'card5', x: 0, y: 450, w: 4, collapsedHeight: 110, extraExpandedHeight: 0 },
+  ]);
+  assert.equal(fits.card1, 110);
+  assert.equal(fits.card5, 450);
+
+  // Card 1 expands slightly past Card 5 (110 + 60 + 300 = 470) -> Card 5 only shifts 34px to 484
+  const slightPush = computeReflowPositions([
+    { id: 'card1', x: 0, y: 110, w: 4, collapsedHeight: 60, extraExpandedHeight: 300 },
+    { id: 'card5', x: 0, y: 450, w: 4, collapsedHeight: 110, extraExpandedHeight: 0 },
+  ]);
+  assert.equal(slightPush.card1, 110);
+  assert.equal(slightPush.card5, 484);
 });
 
 test('computeReflowPositions prevents vertical overlap when upper blocks grow taller on narrower screens', () => {

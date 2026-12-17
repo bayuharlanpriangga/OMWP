@@ -826,8 +826,18 @@
   min-height: 52px;
 }
 
-.ch.ch-static {
+.ch.ch-static,
+:root[data-theme] .ch.ch-static {
+  align-items: flex-start;
+  padding: 4px 2px;
+  min-height: 0;
   cursor: default;
+}
+
+.ch.ch-static > .pt-body {
+  flex: 1;
+  min-width: 0;
+  padding-top: 3px;
 }
 
 .ch .n {
