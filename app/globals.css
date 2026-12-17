@@ -1579,6 +1579,15 @@
   transition: none;
 }
 
+.cv.root.free.lay > .blk {
+  cursor: grab;
+  user-select: none;
+}
+
+.cv.root.free.lay > .blk:active {
+  cursor: grabbing;
+}
+
 .lay .blk.sel {
   outline: 3px solid var(--acc);
 }

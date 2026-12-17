@@ -51,6 +51,7 @@ export function PageLayoutEditor({
   const dragStateRef = React.useRef<{
     kind: 'move' | 'resize';
     blockId: string;
+    activated: boolean;
     startX: number;
     startY: number;
     startScrollY: number;
@@ -256,6 +257,16 @@ export function PageLayoutEditor({
     onUpdateLayoutRef.current = onUpdateBlocksLayout;
   }, [onUpdateBlocksLayout]);
 
+  const onSelectBlockRef = React.useRef(onSelectBlock);
+  React.useEffect(() => {
+    onSelectBlockRef.current = onSelectBlock;
+  }, [onSelectBlock]);
+
+  const applyLayoutGeometryRef = React.useRef(applyLayoutGeometry);
+  React.useEffect(() => {
+    applyLayoutGeometryRef.current = applyLayoutGeometry;
+  }, [applyLayoutGeometry]);
+
   React.useLayoutEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -362,6 +373,14 @@ export function PageLayoutEditor({
       const d = dragStateRef.current;
       if (!d) return;
 
+      if (!d.activated) {
+        if (Math.hypot(e.clientX - d.startX, e.clientY - d.startY) < 4) {
+          return;
+        }
+        d.activated = true;
+        onSelectBlockRef.current(d.blockId);
+      }
+
       const scrollEl = rootRef.current?.closest('.pres-scroll') as HTMLElement | null;
       if (scrollEl) {
         const sr = scrollEl.getBoundingClientRect();
@@ -452,11 +471,13 @@ export function PageLayoutEditor({
     };
 
     const onPointerUp = () => {
-      if (!dragStateRef.current) return;
+      const d = dragStateRef.current;
+      if (!d) return;
       dragStateRef.current = null;
+      if (!d.activated) return;
       dragEndedAtRef.current = Date.now();
       setGuides([]);
-      applyLayoutGeometry();
+      applyLayoutGeometryRef.current();
     };
 
     window.addEventListener('pointermove', onPointerMove);
@@ -468,15 +489,20 @@ export function PageLayoutEditor({
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointercancel', onPointerUp);
     };
-  }, [setGuides, applyLayoutGeometry]);
+  }, [setGuides]);
 
   const startDrag = (
     e: React.PointerEvent,
     kind: 'move' | 'resize',
-    block: Block
+    block: Block,
+    immediate = true
   ) => {
-    e.preventDefault();
-    e.stopPropagation();
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    if (!isFree || window.innerWidth < 640) return;
+    if (immediate) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
     clearGuideTimer();
     const root = rootRef.current;
     if (!root) return;
@@ -491,6 +517,7 @@ export function PageLayoutEditor({
     dragStateRef.current = {
       kind,
       blockId: block.id,
+      activated: immediate,
       startX: e.clientX,
       startY: e.clientY,
       startScrollY: scrollEl ? scrollEl.scrollTop : window.scrollY,
@@ -570,6 +597,12 @@ export function PageLayoutEditor({
               className={`blk max-sm:!static max-sm:!w-full ${
                 isSelected ? 'sel' : ''
               }`}
+              onPointerDown={(e) => {
+                if (e.pointerType === 'touch') return;
+                const target = e.target as HTMLElement | null;
+                if (target?.closest('.mv, .rz')) return;
+                startDrag(e, 'move', b, false);
+              }}
               onClick={(e) => {
                 e.stopPropagation();
                 if (Date.now() - dragEndedAtRef.current < 250) return;
