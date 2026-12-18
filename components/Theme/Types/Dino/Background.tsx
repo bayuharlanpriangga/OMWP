@@ -9,7 +9,7 @@ import {
   type DinoCactus,
   type DinoCloud,
   type DinoWorld,
-} from '@/lib/theme/types/dino-simulation';
+} from '@/lib/theme/types/dino';
 
 const DINO_RUN_A = [
   '.......DDDDDD.',

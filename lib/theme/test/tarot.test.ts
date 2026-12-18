@@ -7,7 +7,7 @@ import {
   getTarotCardFlipState,
   resizeTarotWorld,
   stepTarotWorld,
-} from '../types/tarot-simulation';
+} from '../types/tarot';
 
 test('TAROT_ARCANA provides distinct Major Arcana cards with numerals and motifs', () => {
   assert.ok(TAROT_ARCANA.length >= 8);

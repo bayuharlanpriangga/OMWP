@@ -6,7 +6,7 @@ import {
   evalQuadraticBezier,
   resizeTaxWorld,
   stepTaxWorld,
-} from '../types/tax-simulation';
+} from '../types/tax';
 
 test('tax simulation initializes vault layout, civic landmarks, packets, and gyro rings cleanly', () => {
   const world = createTaxWorld(1440, 900);

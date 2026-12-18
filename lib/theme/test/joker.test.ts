@@ -6,7 +6,7 @@ import {
   getJokerCardFlipState,
   resizeJokerWorld,
   stepJokerWorld,
-} from '../types/joker-simulation';
+} from '../types/joker';
 
 function createDeterministicRng(seed = 42): () => number {
   let s = seed % 2147483647;

@@ -4,7 +4,7 @@ import {
   createBrutalWorld,
   resizeBrutalWorld,
   stepBrutalWorld,
-} from '../types/brutal-simulation';
+} from '../types/brutal';
 
 test('createBrutalWorld initializes perimeter kinetic shapes, ribbons, and sparks responsively', () => {
   const desktop = createBrutalWorld(1440, 900, () => 0.4);

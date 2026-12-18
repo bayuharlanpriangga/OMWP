@@ -7,7 +7,7 @@ import {
   getAiModelOrbitalPosition,
   resizeAiWorld,
   stepAiWorld,
-} from '../types/ai-simulation';
+} from '../types/ai';
 
 test('AI_MODEL_CORES defines Gemini, Claude, ChatGPT, and DeepSeek signatures', () => {
   const ids = AI_MODEL_CORES.map((m) => m.id);

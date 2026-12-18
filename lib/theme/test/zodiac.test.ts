@@ -8,7 +8,7 @@ import {
   getZodiacLayout,
   resizeZodiacWorld,
   stepZodiacWorld,
-} from '../types/zodiac-simulation';
+} from '../types/zodiac';
 
 test('ZODIAC_CONSTELLATIONS defines all 12 signs with valid star indices and elements', () => {
   assert.equal(ZODIAC_CONSTELLATIONS.length, 12);

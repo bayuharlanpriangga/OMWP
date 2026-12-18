@@ -7,7 +7,7 @@ import {
   rotateDinoRoles,
   stepDinoWorld,
   type DinoState,
-} from '../types/dino-simulation';
+} from '../types/dino';
 
 function makeSeededRng(seed = 1337): () => number {
   let s = seed >>> 0;

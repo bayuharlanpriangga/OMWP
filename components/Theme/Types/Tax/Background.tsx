@@ -10,7 +10,7 @@ import {
   type CivicLandmark,
   type GyroRing,
   type TaxWorld,
-} from '@/lib/theme/types/tax-simulation';
+} from '@/lib/theme/types/tax';
 
 /**
  * Draws banknote-grade mathematical Guilloché spirograph rosette.

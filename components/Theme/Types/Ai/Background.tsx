@@ -9,7 +9,7 @@ import {
   stepAiWorld,
   type AiModelSignatureId,
   type AiWorld,
-} from '@/lib/theme/types/ai-simulation';
+} from '@/lib/theme/types/ai';
 
 function drawGeminiStar(
   ctx: CanvasRenderingContext2D,

@@ -5,7 +5,7 @@ import {
   getCyberpunkRailY,
   resizeCyberpunkWorld,
   stepCyberpunkWorld,
-} from '../types/cyberpunk-simulation';
+} from '../types/cyberpunk';
 
 test('createCyberpunkWorld builds 3 parallax skyline layers, traffic spinners, train, beams, and rain', () => {
   const world = createCyberpunkWorld(1440, 900, () => 0.45);
