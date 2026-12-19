@@ -10,7 +10,7 @@ import {
   type CyberpunkBuilding,
   type CyberpunkSpinner,
   type CyberpunkWorld,
-} from '@/lib/theme/types/cyberpunk';
+} from '@/lib/core/theme/cyberpunk';
 
 export function ThemeTypesCyberpunk() {
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null);

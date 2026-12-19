@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { Plus } from 'lucide-react';
-import { getSlideTitle } from '@/lib/presentation/presentation';
-import type { Slide } from '@/lib/deck-types';
+import { getSlideTitle } from '@/lib/core/presentation/presentation';
+import type { Slide } from '@/lib/types/deck';
 
 interface LayoutSlideStripProps {
   slides: Slide[];

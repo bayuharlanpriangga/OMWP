@@ -14,8 +14,8 @@ import {
   CHART_TYPE_LIST,
   createDefaultChartData,
   getChartTypeMeta,
-} from '@/lib/page/edit/chart';
-import type { ChartBlock, ChartType } from '@/lib/deck-types';
+} from '@/lib/core/page/edit/chart';
+import type { ChartBlock, ChartType } from '@/lib/types/deck';
 import { ChartView } from './View';
 
 interface PageEditChartModalProps {

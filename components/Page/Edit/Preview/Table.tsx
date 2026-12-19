@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { PAGE_CONTENT_EDITOR_LABELS } from '@/lib/data/page-content-editor';
-import type { TableBlock } from '@/lib/deck-types';
+import type { TableBlock } from '@/lib/types/deck';
 import { TableView } from '../Table/View';
 
 interface PageEditPreviewTableProps {

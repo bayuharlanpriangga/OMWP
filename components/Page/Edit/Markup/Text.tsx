@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { ArrowUpRight, Info } from 'lucide-react';
-import { parseInlineMarkup } from '@/lib/page/edit/markup-text';
-import type { InlineToken } from '@/lib/deck-types';
+import { parseInlineMarkup } from '@/lib/core/page/edit/markup-text';
+import type { InlineToken } from '@/lib/types/deck';
 import { MarkupTextAiTerm } from './TextAi';
 
 interface MarkupTextProps {

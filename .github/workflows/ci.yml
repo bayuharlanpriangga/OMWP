@@ -40,7 +40,7 @@ jobs:
         run: npm run lint
 
       - name: Run unit tests
-        run: npx --yes tsx --test $(find lib -name '*.test.ts' | sort)
+        run: npx --yes tsx --test $(find test -name '*.test.ts' | sort)
 
       - name: Build Next.js app
         env:

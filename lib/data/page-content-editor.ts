@@ -1,4 +1,4 @@
-import type { Block, TextAlign } from '../deck-types';
+import type { Block, TextAlign } from '../types/deck';
 
 export const BLOCK_NAMES: Record<Block['t'], string> = {
   title: 'Judul',

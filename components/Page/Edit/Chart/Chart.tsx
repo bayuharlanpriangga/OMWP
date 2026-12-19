@@ -3,9 +3,9 @@
 import React from 'react';
 import { Eye, Minus, Plus, Trash2, X } from 'lucide-react';
 import { PAGE_CONTENT_EDITOR_LABELS } from '@/lib/data/page-content-editor';
-import { clamp } from '@/lib/page/edit/edit';
-import { uid } from '@/lib/presentation/utils';
-import type { ChartBlock } from '@/lib/deck-types';
+import { clamp } from '@/lib/core/page/edit/edit';
+import { uid } from '@/lib/utils/presentation';
+import type { ChartBlock } from '@/lib/types/deck';
 import { PageEditPreviewChart } from '../Preview/Chart';
 
 export function ChartBlockEditor({

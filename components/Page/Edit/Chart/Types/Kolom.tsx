@@ -6,8 +6,8 @@ import {
   computeNiceAxisScale,
   truncateChartLabel,
   type PageEditChartTypeProps,
-} from '@/lib/page/edit/chart';
-import { formatChartNumber } from '@/lib/presentation/chart';
+} from '@/lib/core/page/edit/chart';
+import { formatChartNumber } from '@/lib/core/presentation/chart';
 
 export function PageEditChartTypesKolom({
   block,

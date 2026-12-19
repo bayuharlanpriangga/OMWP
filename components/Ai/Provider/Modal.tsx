@@ -7,8 +7,8 @@ import {
   groupDetectedKeys,
   type AiProviderId,
   type ByokKeyEntry,
-} from '@/lib/ai/providers';
-import type { PresenterPrefs } from '@/lib/deck-types';
+} from '@/lib/services/ai/providers';
+import type { PresenterPrefs } from '@/lib/types/deck';
 import { ProviderIcon } from './Badge';
 import { ProviderModelModal } from './ModelModal';
 

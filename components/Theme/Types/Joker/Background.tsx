@@ -10,7 +10,7 @@ import {
   type JokerCardSpec,
   type JokerCardSuit,
   type JokerWorld,
-} from '@/lib/theme/types/joker';
+} from '@/lib/core/theme/joker';
 
 function drawDiamond(
   ctx: CanvasRenderingContext2D,

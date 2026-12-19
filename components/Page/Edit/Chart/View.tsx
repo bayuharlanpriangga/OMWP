@@ -4,8 +4,8 @@ import React from 'react';
 import {
   CHART_PALETTE,
   type ChartHoveredItem,
-} from '@/lib/page/edit/chart';
-import type { ChartBlock, ThemeId } from '@/lib/deck-types';
+} from '@/lib/core/page/edit/chart';
+import type { ChartBlock, ThemeId } from '@/lib/types/deck';
 import { ThemeCardEmblem } from '@/components/Theme/Card';
 import { MarkupText } from '../Markup/Text';
 import { PageEditChartTypesBatang } from './Types/Batang';

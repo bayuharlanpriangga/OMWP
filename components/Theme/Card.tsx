@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import type { ThemeId } from '@/lib/deck-types';
+import type { ThemeId } from '@/lib/types/deck';
 import { AiCardEmblem } from './Types/Ai/Card';
 import { AquariumCardEmblem } from './Types/Aquarium/Card';
 import { AstronomiCardEmblem } from './Types/Astronomi/Card';

@@ -7,14 +7,14 @@ import {
   clamp,
   getSlideHeaderTitle,
   syncSlideModals,
-} from '@/lib/presentation/presentation';
+} from '@/lib/core/presentation/presentation';
 import {
   computeReflowPositions,
   computeVisualOrder,
   measureBlockExpandedMetrics,
   stripMarkup,
-} from '@/lib/page/present/present';
-import type { Block, Slide, ThemeId, WorkspaceMode } from '@/lib/deck-types';
+} from '@/lib/core/page/present/present';
+import type { Block, Slide, ThemeId, WorkspaceMode } from '@/lib/types/deck';
 import { useDeckStorage } from '@/hooks/use-deck-storage';
 import { useDeckActions } from '@/hooks/use-deck-actions';
 import { useLayoutInspector } from '@/hooks/use-layout-inspector';

@@ -39,15 +39,15 @@ import {
   createBlock,
   createChartBlock,
   getSlideTitle,
-} from '@/lib/page/edit/edit';
-import { formatChartEditorTitle } from '@/lib/presentation/chart';
+} from '@/lib/core/page/edit/edit';
+import { formatChartEditorTitle } from '@/lib/core/presentation/chart';
 import type {
   Block,
   ChartType,
   Deck,
   Slide,
   TextAlign,
-} from '@/lib/deck-types';
+} from '@/lib/types/deck';
 import { ChartBlockEditor } from './Chart/Chart';
 import { PageEditChartModal } from './Chart/Modal';
 import { TableBlockEditor } from './Table/Table';

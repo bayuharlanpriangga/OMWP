@@ -9,7 +9,7 @@ import {
   stepZodiacWorld,
   type ArmillaryRing,
   type ZodiacWorld,
-} from '@/lib/theme/types/zodiac';
+} from '@/lib/core/theme/zodiac';
 
 const ROMAN_HOUSES = [
   'I',

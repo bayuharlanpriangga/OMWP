@@ -13,9 +13,9 @@ import {
   Underline,
   X,
 } from 'lucide-react';
-import { BLOCK_NAMES } from '@/lib/page/layout/panel';
-import { formatChartEditorTitle } from '@/lib/presentation/chart';
-import type { Block, TextAlign, TextSize } from '@/lib/deck-types';
+import { BLOCK_NAMES } from '@/lib/core/page/layout/panel';
+import { formatChartEditorTitle } from '@/lib/core/presentation/chart';
+import type { Block, TextAlign, TextSize } from '@/lib/types/deck';
 
 interface PageLayoutEditorPanelProps {
   block: Block;

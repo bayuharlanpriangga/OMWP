@@ -8,7 +8,7 @@ import {
   type BrutalKineticShape,
   type BrutalRibbon,
   type BrutalWorld,
-} from '@/lib/theme/types/brutal';
+} from '@/lib/core/theme/brutal';
 
 const INK = '#111111';
 

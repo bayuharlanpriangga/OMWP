@@ -3,14 +3,14 @@
 import React from 'react';
 import { Eye, Minus, Plus, Trash2, X } from 'lucide-react';
 import { PAGE_CONTENT_EDITOR_LABELS } from '@/lib/data/page-content-editor';
-import { clamp } from '@/lib/page/edit/edit';
+import { clamp } from '@/lib/core/page/edit/edit';
 import {
   createEqualTableColumnWidths,
   removeTableColumnWidth,
   resizeTableColumnWidths,
   resolveTableColumnWidths,
-} from '@/lib/presentation/table-view';
-import type { TableBlock } from '@/lib/deck-types';
+} from '@/lib/core/presentation/table-view';
+import type { TableBlock } from '@/lib/types/deck';
 import { PageEditPreviewTable } from '../Preview/Table';
 
 export function TableBlockEditor({

@@ -6,8 +6,8 @@ import {
   findBlockInSlide,
   moveBlockInParent,
   updateBlockInSlide,
-} from '@/lib/presentation/presentation';
-import type { Slide, TextAlign, TextSize, WorkspaceMode } from '@/lib/deck-types';
+} from '@/lib/core/presentation/presentation';
+import type { Slide, TextAlign, TextSize, WorkspaceMode } from '@/lib/types/deck';
 import type { PageLayoutEditorHandle } from '@/components/Page/Layout/Layout';
 
 export function useLayoutInspector({

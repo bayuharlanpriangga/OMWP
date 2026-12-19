@@ -6,9 +6,9 @@ import { X } from 'lucide-react';
 import {
   isChartZoomExemptTarget,
   type ChartHoveredItem,
-} from '@/lib/page/edit/chart';
-import { formatChartNumber } from '@/lib/presentation/chart';
-import type { ChartBlock, ThemeId } from '@/lib/deck-types';
+} from '@/lib/core/page/edit/chart';
+import { formatChartNumber } from '@/lib/core/presentation/chart';
+import type { ChartBlock, ThemeId } from '@/lib/types/deck';
 import { ChartView } from '../Page/Edit/Chart/View';
 
 interface PresentationChartProps {

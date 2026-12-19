@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Check, Palette } from 'lucide-react';
-import type { WorkspaceMode } from '@/lib/deck-types';
+import type { WorkspaceMode } from '@/lib/types/deck';
 import { PageFullscreen } from '../Page/Fullscreen/Fullscreen';
 
 interface TopBarProps {

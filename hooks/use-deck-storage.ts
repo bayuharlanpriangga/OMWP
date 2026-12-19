@@ -5,9 +5,9 @@ import {
   createDefaultDeck,
   getDeckDisplayTitle,
   loadAndNormalizeDeck,
-} from '@/lib/presentation/presentation';
-import type { Deck, PresenterPrefs } from '@/lib/deck-types';
-import type { ByokKeyEntry } from '@/lib/ai/providers';
+} from '@/lib/core/presentation/presentation';
+import type { Deck, PresenterPrefs } from '@/lib/types/deck';
+import type { ByokKeyEntry } from '@/lib/services/ai/providers';
 
 const DECK_STORAGE_KEY = 'opres.deck';
 const DUMMY_CLEARED_KEY = 'opres.dummyCleared';

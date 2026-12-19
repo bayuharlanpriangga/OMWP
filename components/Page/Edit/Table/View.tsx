@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { resolveTableColumnWidths } from '@/lib/presentation/table-view';
-import type { TableBlock } from '@/lib/deck-types';
+import { resolveTableColumnWidths } from '@/lib/core/presentation/table-view';
+import type { TableBlock } from '@/lib/types/deck';
 import { MarkupText } from '../Markup/Text';
 
 interface TableViewProps {

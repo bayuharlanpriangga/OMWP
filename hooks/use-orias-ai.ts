@@ -5,18 +5,18 @@ import {
   buildSlideAiContext,
   stripMarkup,
   uid,
-} from '@/lib/presentation/presentation';
+} from '@/lib/core/presentation/presentation';
 import type {
   ChatMessage,
   Deck,
   PresenterPrefs,
   Slide,
-} from '@/lib/deck-types';
+} from '@/lib/types/deck';
 import {
   explainWithByokClient,
   orderByokKeysForRequest,
   type ByokKeyEntry,
-} from '@/lib/ai/providers';
+} from '@/lib/services/ai/providers';
 
 export function useOriasAi({
   deck,

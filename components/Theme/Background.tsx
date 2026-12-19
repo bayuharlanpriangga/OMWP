@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import type { ThemeId } from '@/lib/deck-types';
+import type { ThemeId } from '@/lib/types/deck';
 import { ThemeTypesAi } from './Types/Ai/Background';
 import { ThemeTypesAquarium } from './Types/Aquarium/Background';
 import { ThemeTypesBrutal } from './Types/Brutal/Background';

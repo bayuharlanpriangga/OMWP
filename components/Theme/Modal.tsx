@@ -3,8 +3,8 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Check, X } from 'lucide-react';
-import type { ThemeId } from '@/lib/deck-types';
-import { THEME_ORDER, THEME_SWATCHES } from '@/lib/theme/data';
+import type { ThemeId } from '@/lib/types/deck';
+import { THEME_ORDER, THEME_SWATCHES } from '@/lib/data/theme';
 
 interface ThemeModalProps {
   open: boolean;

@@ -9,12 +9,12 @@ import {
   computeNudgePosition,
   type AlignmentGuideLine,
   type RectPx,
-} from '@/lib/page/layout/layout';
+} from '@/lib/core/page/layout/layout';
 import {
   computeReflowPositions,
   computeVisualOrder,
-} from '@/lib/page/present/present';
-import type { Block, Slide, ThemeId } from '@/lib/deck-types';
+} from '@/lib/core/page/present/present';
+import type { Block, Slide, ThemeId } from '@/lib/types/deck';
 import { SlideBlockContent } from '../../Presentation/Presentation';
 
 export interface PageLayoutEditorHandle {

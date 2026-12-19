@@ -3,8 +3,8 @@
 import React from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronRight, X } from 'lucide-react';
-import { stripMarkup } from '@/lib/page/edit/markup-text-modal';
-import type { Block, SlideModal } from '@/lib/deck-types';
+import { stripMarkup } from '@/lib/core/page/edit/markup-text-modal';
+import type { Block, SlideModal } from '@/lib/types/deck';
 import { MarkupText } from './Text';
 import { ChartView } from '../Chart/View';
 import { TableView } from '../Table/View';

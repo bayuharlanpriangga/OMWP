@@ -10,7 +10,7 @@ import {
   type TarotArcanaSpec,
   type TarotMotif,
   type TarotWorld,
-} from '@/lib/theme/types/tarot';
+} from '@/lib/core/theme/tarot';
 
 function drawSparkStar(
   ctx: CanvasRenderingContext2D,

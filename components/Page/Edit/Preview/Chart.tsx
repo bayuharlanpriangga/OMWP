@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { PAGE_CONTENT_EDITOR_LABELS } from '@/lib/data/page-content-editor';
-import type { ChartBlock } from '@/lib/deck-types';
+import type { ChartBlock } from '@/lib/types/deck';
 import { ChartView } from '../Chart/View';
 
 interface PageEditPreviewChartProps {

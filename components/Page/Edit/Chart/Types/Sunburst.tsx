@@ -4,7 +4,7 @@ import React from 'react';
 import {
   computeSunburstArcs,
   type PageEditChartTypeProps,
-} from '@/lib/page/edit/chart';
+} from '@/lib/core/page/edit/chart';
 
 export function PageEditChartTypesSunburst({
   block,

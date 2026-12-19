@@ -11,7 +11,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import type { ChatMessage, ThemeId } from '@/lib/deck-types';
+import type { ChatMessage, ThemeId } from '@/lib/types/deck';
 import { AiMessageText } from '../Page/Edit/Markup/TextAi';
 
 interface OriasAiProps {
