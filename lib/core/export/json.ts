@@ -1,4 +1,4 @@
-import { getDeckDisplayTitle } from '../presentation/page-content';
+import { getDeckDisplayTitle } from '../pages/presentation/page-content';
 import type { Deck } from '../../types/deck';
 import { sanitizeExportFilename } from './html';
 

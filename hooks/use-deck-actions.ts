@@ -9,8 +9,8 @@ import {
   getSlideTitle,
   uid,
   updateBlockInSlide,
-} from '@/lib/core/presentation/presentation';
-import { duplicateSlide } from '@/lib/core/page/edit/duplicate';
+} from '@/lib/core/pages/presentation/presentation';
+import { duplicateSlide } from '@/lib/core/pages/edit/duplicate';
 import { buildStandaloneHtml, sanitizeExportFilename } from '@/lib/core/export/html';
 import { buildDeckJsonExport } from '@/lib/core/export/json';
 import { importDeckFromHtml } from '@/lib/core/import/html';

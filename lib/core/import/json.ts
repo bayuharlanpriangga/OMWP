@@ -1,4 +1,4 @@
-import { loadAndNormalizeDeck } from '../presentation/migration';
+import { loadAndNormalizeDeck } from '../pages/presentation/migration';
 import type { Deck, Slide } from '../../types/deck';
 
 export interface JsonImportResult {

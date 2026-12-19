@@ -1,6 +1,6 @@
-import { stripMarkup } from '../presentation/clear-markup-text';
-import { syncSlideModals } from '../presentation/markup-text-modal';
-import { loadAndNormalizeDeck } from '../presentation/migration';
+import { stripMarkup } from '../pages/presentation/clear-markup-text';
+import { syncSlideModals } from '../pages/presentation/markup-text-modal';
+import { loadAndNormalizeDeck } from '../pages/presentation/migration';
 import { clamp, createTextBlock, uid } from '../../utils/presentation';
 import type {
   Block,

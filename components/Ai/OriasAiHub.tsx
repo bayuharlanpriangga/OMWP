@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { uid } from '@/lib/core/presentation/presentation';
+import { uid } from '@/lib/core/pages/presentation/presentation';
 import type { ChatMessage, PresenterPrefs, ThemeId } from '@/lib/types/deck';
 import type { ByokKeyEntry } from '@/lib/services/ai/providers';
 import { ApiKeysModal } from './ApiKeysModal';

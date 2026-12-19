@@ -5,7 +5,7 @@ import {
   createDefaultDeck,
   getDeckDisplayTitle,
   loadAndNormalizeDeck,
-} from '@/lib/core/presentation/presentation';
+} from '@/lib/core/pages/presentation/presentation';
 import type { Deck, PresenterPrefs } from '@/lib/types/deck';
 import type { ByokKeyEntry } from '@/lib/services/ai/providers';
 

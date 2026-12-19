@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createDefaultDeck } from '../../../lib/core/presentation/page-content';
+import { createDefaultDeck } from '../../../lib/core/pages/presentation/page-content';
 import { buildDeckJson, buildDeckJsonExport } from '../../../lib/core/export/json';
-import { createBlock } from '../../../lib/core/page/edit/edit';
+import { createBlock } from '../../../lib/core/pages/edit/edit';
 import { importDeckFromJson } from '../../../lib/core/import/json';
 
 test('buildDeckJsonExport and importDeckFromJson round-trip deck content, theme, and modals cleanly', () => {

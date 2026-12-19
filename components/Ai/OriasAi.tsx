@@ -12,7 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import type { ChatMessage, ThemeId } from '@/lib/types/deck';
-import { AiMessageText } from '../Page/Edit/Markup/TextAi';
+import { AiMessageText } from '../Pages/Edit/Markup/TextAi';
 
 interface OriasAiProps {
   open: boolean;

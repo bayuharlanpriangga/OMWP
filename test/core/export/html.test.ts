@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import {
   loadAndNormalizeDeck,
   migrateLegacyDeck,
-} from '../../../lib/core/presentation/migration';
-import { createDefaultDeck } from '../../../lib/core/presentation/page-content';
-import { buildSlideAiContext } from '../../../lib/core/presentation/presentation';
-import { createBlock } from '../../../lib/core/page/edit/edit';
-import { createChartBlock } from '../../../lib/core/page/edit/chart';
+} from '../../../lib/core/pages/presentation/migration';
+import { createDefaultDeck } from '../../../lib/core/pages/presentation/page-content';
+import { buildSlideAiContext } from '../../../lib/core/pages/presentation/presentation';
+import { createBlock } from '../../../lib/core/pages/edit/edit';
+import { createChartBlock } from '../../../lib/core/pages/edit/chart';
 import { importDeckFromHtml } from '../../../lib/core/import/html';
 import { buildStandaloneHtml } from '../../../lib/core/export/html';
 

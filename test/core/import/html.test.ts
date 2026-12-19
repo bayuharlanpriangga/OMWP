@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createDefaultDeck } from '../../../lib/core/presentation/page-content';
+import { createDefaultDeck } from '../../../lib/core/pages/presentation/page-content';
 import { buildStandaloneHtml } from '../../../lib/core/export/html';
-import { createBlock } from '../../../lib/core/page/edit/edit';
+import { createBlock } from '../../../lib/core/pages/edit/edit';
 import { importDeckFromHtml } from '../../../lib/core/import/html';
 
 test('importDeckFromHtml round-trips standalone HTML exported by the app', () => {

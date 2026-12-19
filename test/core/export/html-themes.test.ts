@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadAndNormalizeDeck } from '../../../lib/core/presentation/migration';
-import { createDefaultDeck } from '../../../lib/core/presentation/page-content';
+import { loadAndNormalizeDeck } from '../../../lib/core/pages/presentation/migration';
+import { createDefaultDeck } from '../../../lib/core/pages/presentation/page-content';
 import { buildStandaloneHtml } from '../../../lib/core/export/html';
 
 test('cyberpunk theme normalizes cleanly and exports purple self-contained animated cityscape styles', () => {
